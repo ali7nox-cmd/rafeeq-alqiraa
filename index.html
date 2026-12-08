@@ -1,1239 +1,571 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رفيق القراءة | متابعة القراءة وإدارة الكتب الشخصية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              900: '#0a192f',
-              800: '#112240',
-              700: '#1d3557',
-            },
-            turquoise: {
-              500: '#14b8a6',
-              600: '#0d9488',
-              100: '#ccfbf1',
-            },
-            gold: {
-              400: '#e2b857',
-              500: '#d4af37',
-              600: '#b59326',
-              100: '#fef9c3',
-            }
-          },
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-            tajawal: ['Tajawal', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background-color: #f4f7f9;
-      color: #1e293b;
-    }
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Cairo', sans-serif;
-    }
-    .tab-active {
-      border-bottom: 3px solid #d4af37;
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f1">
+<meta name="description" content="رفيق القراءة، مبادرة مجتمعية وعائلية تساعد الناشئة على القراءة وتدوين كتبهم والاستعداد لمحافل القراءة.">
+<title>رفيق القراءة | اقرأ، وتقدّم، وشارك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap');
+:root{--ink:#102925;--dark:#113b33;--green:#175c4d;--accent:#cde88b;--mint:#e8f0e8;--paper:#f4f6f1;--line:#d9e3dc;--muted:#4c6259;--white:#fff;--warning:#942e2e;--gold:#f8e4b7;--shadow:0 12px 30px #143b2b12}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Cairo,system-ui,Tahoma,sans-serif;line-height:1.65;font-size:16px;min-height:100dvh}
+button,input,select,textarea{font:inherit} button,a,input,select,textarea{-webkit-tap-highlight-color:transparent} button{cursor:pointer} button:disabled{opacity:.55;cursor:not-allowed} a{color:var(--green)} :focus-visible{outline:3px solid #8d5c03;outline-offset:3px}
+.skip{position:fixed;top:.5rem;right:.5rem;z-index:9;transform:translateY(-200%);padding:.5rem 1rem;background:#fff;color:var(--ink)}.skip:focus{transform:none}
+.icon{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{width:min(100% - 36px,960px);margin:auto}
+header{position:sticky;top:0;z-index:3;background:#f4f6f1fa;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{height:65px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.05rem;white-space:nowrap}.mark{width:35px;height:35px;display:grid;place-items:center;color:var(--accent);background:var(--dark);border-radius:12px}
+.settings{border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--dark);display:grid;place-items:center;width:44px;height:44px}
+.nav{position:fixed;inset:auto 0 0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:5px 7px calc(5px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.nav button{min-height:55px;border:0;background:none;color:var(--muted);font-size:.72rem;font-weight:800;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;white-space:nowrap}
+.nav button[aria-current="page"]{color:var(--dark);background:var(--mint)} .nav .icon{width:21px;height:21px}
+main.shell{padding:23px 0 23px} section[hidden]{display:none!important}
+h1,h2,h3,p{margin:0} h1,h2,h3{line-height:1.35;overflow-wrap:anywhere} h1{font-size:clamp(1.9rem,6vw,2.55rem);font-weight:900} h2{font-size:1.24rem;font-weight:900}h3{font-size:1.07rem;font-weight:900}
+.kicker{font-size:.79rem;font-weight:900;color:var(--green);margin-bottom:6px}.muted,.sub{color:var(--muted)} .sub{margin-top:5px;font-size:.95rem}.small{font-size:.82rem}
+.head{margin-bottom:16px}.head .row{margin-bottom:3px}.section-title{margin:20px 0 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;border:1px solid transparent;border-radius:13px;padding:8px 13px;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:.89rem;font-weight:900;line-height:1.4;text-align:center}
+.btn.alt{background:#fff;border-color:var(--line);color:var(--dark)} .btn.link{background:var(--mint);color:var(--dark)} .btn.danger{background:#faeded;color:var(--warning)} .btn.full{width:100%}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.hero{background:var(--dark);color:#fff;border-radius:24px;padding:21px 18px;position:relative;overflow:hidden;display:grid;gap:14px;margin-bottom:12px}
+.hero:before{content:"";position:absolute;width:190px;height:190px;top:-89px;left:-54px;border:1px solid #cde88b50;border-radius:50%;box-shadow:0 0 0 22px #cde88b0a,0 0 0 44px #cde88b08;pointer-events:none}
+.hero>*{position:relative}.hero .kicker{color:var(--accent)}.hero .sub{color:#e1efe8;margin-top:6px}.hero .btn{background:var(--accent);color:#142d21;justify-self:start;min-height:48px}
+.today-grid,.progress-grid,.event-grid{display:grid;gap:12px}.goal-label{font-weight:900;color:var(--green)}
+.bar{height:9px;border-radius:20px;background:var(--mint);overflow:hidden;margin:9px 0 4px}.bar span{display:block;height:100%;background:var(--green);border-radius:20px}
+.goal-actions{margin-top:10px}.continue{display:flex;gap:12px;align-items:flex-start}.bookmark{display:grid;place-items:center;width:40px;height:43px;background:var(--gold);color:#5a4217;flex:none;border-radius:11px}
+#todaybook{margin-top:8px}.stat{display:flex;align-items:center;gap:9px}.stat strong{font-size:1.5rem;line-height:1.2;color:var(--green)}.stat span{font-size:.82rem;color:var(--muted)}
+.segment{display:flex;gap:5px;background:var(--mint);padding:4px;border-radius:13px;margin:12px 0}
+.segment button{flex:1;border:0;border-radius:10px;min-height:44px;background:transparent;font-weight:900;color:var(--green);padding:4px}.segment button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px #10292514}
+input,select,textarea{width:100%;border:1px solid #aebfb6;background:#fff;border-radius:11px;min-height:46px;padding:7px 10px;color:var(--ink)}textarea{min-height:82px;resize:vertical}.search{margin-bottom:12px}
+.book-list,.session-list{display:grid;gap:10px}.book{display:grid;gap:10px}.book h3,.summary{overflow-wrap:anywhere}.book .buttons{display:flex;gap:7px;flex-wrap:wrap}
+.book .buttons .btn{min-height:44px;padding:6px 10px}.empty{text-align:center;border:1px dashed #aebfb6;border-radius:17px;padding:17px 12px}.empty p{margin:4px 0 11px;color:var(--muted)}
+.chip{background:var(--mint);color:#234d3b;border-radius:20px;padding:3px 9px;font-size:.78rem;font-weight:800;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.event-grid p{margin:5px 0 11px}.event-grid .btn{margin-top:2px}.checklist{padding-inline-start:20px;margin:7px 0 0}
+footer.shell{padding:15px 0 calc(82px + env(safe-area-inset-bottom));font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+footer img{height:18px;width:auto;max-width:100%;vertical-align:middle} footer .btn{min-height:42px;padding-block:6px}
+dialog{border:1px solid var(--line);padding:0;border-radius:21px;background:#fff;color:var(--ink);width:min(100% - 28px,510px);max-height:calc(100dvh - 22px);box-shadow:0 18px 80px #142f2a50;overflow:auto}
+dialog::backdrop{background:#0b211abd} .dialog-body{padding:19px}.dialog-title{margin-bottom:12px}.dialog-title p{margin-top:5px} .dialog-title .row{align-items:flex-start}
+.close{border:1px solid var(--line);background:#fff;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;color:var(--ink)}
+form label{display:grid;gap:4px;font-size:.87rem;font-weight:800}.fields{display:grid;gap:10px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.form-actions{margin-top:14px}
+details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42px;font-weight:900;color:var(--green);cursor:pointer}
+.privacy{padding:9px 11px;background:var(--mint);border-radius:10px;font-size:.82rem;color:#234638;margin-top:11px}.clock{font-size:clamp(2.5rem,10vw,3.5rem);font-weight:900;text-align:center;color:var(--dark);font-variant-numeric:tabular-nums}
+#toast{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;max-width:calc(100% - 30px);width:max-content;padding:9px 13px;border-radius:10px;background:var(--dark);color:#fff;font-size:.9rem}
+#storage-note{margin-bottom:12px;border:1px solid #ad6607;color:#542f06;background:#fff2d5;padding:9px 12px;border-radius:12px}
+@media(min-width:600px){.hero{padding:25px}.panel{padding:18px}.today-grid,.progress-grid,.event-grid,.book-list{grid-template-columns:repeat(2,minmax(0,1fr))}.book-list>.empty{grid-column:1/-1}}
+@media(min-width:760px){.top{height:77px}.nav{position:static;border:0;background:transparent;display:flex;padding:0;gap:6px}.nav button{flex-direction:row;padding:5px 12px;gap:6px;font-size:.87rem;min-height:45px} main.shell{padding-top:29px}.hero{padding:26px 28px} footer.shell{padding-bottom:14px}#toast{bottom:20px}}
+@media(max-width:350px){.shell{width:calc(100% - 24px)}.btn{padding-inline:10px}.panel{padding:13px}.field-row{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19h16M6 16v-5m6 5V4m6 12V8"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="M8 3h8v5a4 4 0 0 1-8 0V3zM8 5H4v2c0 3 2 4 5 4m7-6h4v2c0 3-2 4-5 4m-3 1v5m-4 3h8l-1-3h-6z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header><div class="shell top">
+<a class="brand" href="#today" aria-label="رفيق القراءة، اليوم"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span> رفيق القراءة</a>
+<nav class="nav" aria-label="أقسام رفيق القراءة">
+<button data-nav="today" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>اليوم</button>
+<button data-nav="library"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>مكتبتي</button>
+<button data-nav="progress"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>تقدّمي</button>
+<button data-nav="events"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>المحافل</button>
+</nav>
+<button class="settings" id="settings-btn" type="button" aria-label="ملفي والإعدادات"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></button>
+</div></header>
+<main class="shell" id="main" tabindex="-1">
+<div id="storage-note" role="status" hidden></div><div class="panel" id="reminder-banner" hidden><strong>حان وقت وردك اليومي.</strong> <button class="btn link" id="dismiss-reminder">تم</button></div>
+<section id="page-today" aria-labelledby="hello">
+<div class="hero"><div><p class="kicker">خطوتك اليوم</p><h1 id="hello" tabindex="-1">أهلًا يا قارئ!</h1><p class="sub">صفحات قليلة اليوم تصنع فرقًا. اختر كتابك وخذ وقتك.</p></div>
+<button class="btn" id="start"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>ابدأ القراءة</button></div>
+<div class="today-grid">
+<article class="panel"><div class="row"><h2>قراءة اليوم</h2><span class="goal-label" id="today-minutes">٠ / ١٠ دقائق</span></div><div class="bar" id="today-bar" role="progressbar" aria-label="هدف دقائق القراءة اليوم"><span></span></div><p class="small muted" id="today-hint">هدفك اليومي يبدأ بدقائق بسيطة.</p><div class="actions goal-actions"><button class="btn link" id="manual">سجّل جلسة سابقة</button></div></article>
+<article class="panel"><div class="continue"><span class="bookmark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><h2>تابع من حيث توقفت</h2><div id="todaybook"></div></div></div></article>
+</div>
+</section>
+<section id="page-library" aria-labelledby="library-title" hidden>
+<div class="head"><p class="kicker">رفوفك الشخصية</p><div class="row"><h1 id="library-title" tabindex="-1">مكتبتي</h1><button class="btn" id="add-book">+ أضف كتابًا</button></div><p class="sub">أضف أكثر من كتاب تقرؤه الآن، وسجّل ما قرأته من قبل.</p></div>
+<div class="segment" aria-label="حالة الكتب"><button data-filter="reading" aria-pressed="true">أقرأ الآن <span id="count-reading"></span></button><button data-filter="completed" aria-pressed="false">قرأتها <span id="count-completed"></span></button></div>
+<input class="search" id="search" type="search" aria-label="ابحث بعنوان الكتاب أو المؤلف" placeholder="ابحث بعنوان الكتاب أو المؤلف">
+<div class="book-list" id="books"></div>
+</section>
+<section id="page-progress" aria-labelledby="progress-title" hidden>
+<div class="head"><p class="kicker">تابع عادتك</p><h1 id="progress-title" tabindex="-1">تقدّمي</h1><p class="sub">قارن تقدّمك بنفسك، خطوة بخطوة.</p></div>
+<div class="progress-grid">
+<article class="panel"><h2>تحدّي هذا الأسبوع</h2><p class="sub" id="week-text"></p><div class="bar" id="week-bar" role="progressbar" aria-label="هدف جلسات هذا الأسبوع"><span></span></div><p class="small muted">يبدأ الأسبوع الأحد. الكتب السابقة لا تُحسب جلسات.</p></article>
+<article class="panel"><h2>سجلّك</h2><div class="row"><p class="stat"><strong id="stat-finish">٠</strong><span>كتب قرأتها</span></p><p class="stat"><strong id="stat-time">٠</strong><span>دقائق مسجّلة</span></p></div><p class="small muted" id="year-goal" hidden></p></article>
+</div>
+<h2 class="section-title">آخر جلساتي</h2><div class="session-list" id="sessions"></div>
+</section>
+<section id="page-events" aria-labelledby="events-title" hidden>
+<div class="head"><p class="kicker">من كتاب إلى منصة</p><h1 id="events-title" tabindex="-1">المحافل</h1><p class="sub">تدرّب على عرض قراءتك واكتشف فرص المشاركة. التسجيل والشروط ومواعيد الدورات عند الجهات المنظّمة.</p></div>
+<div class="event-grid">
+<article class="panel"><span class="chip">ابدأ بالقرب منك</span><h2>لقاء قرائي محلي</h2><p class="muted">اسأل مكتبة الحي أو مدرستك أو ملتقى العائلة عن فرصة تستعرض فيها كتابًا قرأته. جرّب تلخيصه لصديق في دقيقة.</p></article>
+<article class="panel"><span class="chip">مبادرة من السعودية</span><h2>مسابقة أقرأ</h2><p class="muted">مسابقة من إثراء تقدّم فيها مراجعة لكتاب من اختيارك. اطّلع على شروط فئتك قبل المشاركة.</p><a class="btn link" target="_blank" rel="noopener noreferrer" href="https://ireadaward.com/">موقع أقرأ الرسمي ↗</a></article>
+<article class="panel"><span class="chip">مشاركة عربية ودولية</span><h2>تحدي القراءة العربي</h2><p class="muted">تحدٍّ مدرسي في القراءة بالعربية. اسأل مدرستك عن المشاركة، وراجع تعليمات الدورة في الموقع.</p><a class="btn link" target="_blank" rel="noopener noreferrer" href="https://arabreadingchallenge.com/">موقع التحدي الرسمي ↗</a></article>
+<article class="panel"><h2>كيف أستعد؟</h2><ol class="checklist"><li>اختر كتابًا وتأكد أنه يناسب شروط المحفل.</li><li>اكتب فكرتين ومثالًا في تفاصيل الكتاب.</li><li>قدّم ملخصك بصوتك في دقيقة واطلب ملاحظة.</li></ol><button class="btn link" data-jump="library">افتح مكتبتي</button></article>
+</div>
+</section>
+</main>
+<footer class="shell"><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
+<div id="toast" aria-live="polite" role="status" hidden></div>
 
-  <!-- Header & Navigation -->
-  <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/40 flex items-center justify-center shadow-inner">
-          <!-- Open Book Emblem -->
-          <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-xl font-bold tracking-wide text-white flex items-center gap-2">
-            رفيق القراءة
-            <span class="text-xs bg-turquoise-600/30 text-turquoise-100 border border-turquoise-500/40 px-2 py-0.5 rounded-full font-normal">مرجعك المعرفي</span>
-          </h1>
-          <p class="text-xs text-slate-300" id="header-reader-greeting">مرحباً بك أيها القارئ المُلهم</p>
-        </div>
-      </div>
-
-      <!-- Quick Timer & About Buttons -->
-      <div class="flex items-center gap-2">
-        <button onclick="switchTab('timer')" class="flex items-center gap-1.5 bg-turquoise-600 hover:bg-turquoise-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition shadow">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span id="nav-timer-badge">جلسة القراءة</span>
-        </button>
-        <button onclick="openModal('about-modal')" class="flex items-center gap-1.5 bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-sm font-semibold px-3.5 py-2 rounded-lg transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
-          <span>حول البرنامج</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <nav class="bg-navy-800 border-t border-slate-700/60 overflow-x-auto">
-      <div class="max-w-6xl mx-auto px-4 flex items-center gap-1 min-w-max">
-        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn tab-active px-4 py-3 text-sm font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
-          <span>📊</span> ملف القارئ والإنجازات
-        </button>
-        <button onclick="switchTab('current')" id="tab-current" class="tab-btn px-4 py-3 text-sm font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
-          <span>📖</span> أقرأه الآن
-        </button>
-        <button onclick="switchTab('library')" id="tab-library" class="tab-btn px-4 py-3 text-sm font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
-          <span>📚</span> مكتبة الكتب المنجزة
-        </button>
-        <button onclick="switchTab('timer')" id="tab-timer" class="tab-btn px-4 py-3 text-sm font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
-          <span>⏰</span> التذكير والمؤقت اليومي
-        </button>
-        <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn px-4 py-3 text-sm font-semibold text-slate-300 hover:text-white transition flex items-center gap-2">
-          <span>💡</span> نصائح للقراءة الفعّالة
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Daily Reminder Banner (shows when time matches) -->
-  <div id="reminder-banner" class="hidden bg-gradient-to-l from-gold-500 to-amber-500 text-navy-900 px-4 py-3 shadow-md">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 font-bold">
-        <span class="text-xl">🔔</span>
-        <span>حان الآن موعد وردك اليومي للقراءة! خصص وقتك واستمتع برحلة المعرفة.</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="switchTab('timer'); startTimer(); dismissBanner();" class="bg-navy-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-navy-800 transition">ابدأ المؤقت الآن</button>
-        <button onclick="dismissBanner()" class="text-navy-900/80 hover:text-navy-900 text-sm font-bold px-2">✕</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
-
-    <!-- ==================== TAB 1: DASHBOARD & PROFILE ==================== -->
-    <section id="view-dashboard" class="tab-view space-y-6">
-      <!-- Stats Overview -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-turquoise-100 text-turquoise-600 flex items-center justify-center text-2xl">📚</div>
-          <div>
-            <p class="text-xs text-slate-500 font-semibold">الكتب المنجزة</p>
-            <p class="text-2xl font-extrabold text-navy-900 font-heading" id="stat-completed-books">0</p>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl">📄</div>
-          <div>
-            <p class="text-xs text-slate-500 font-semibold">إجمالي الصفحات المقروءة</p>
-            <p class="text-2xl font-extrabold text-navy-900 font-heading" id="stat-total-pages">0</p>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">🔥</div>
-          <div>
-            <p class="text-xs text-slate-500 font-semibold">سلسلة الالتزام (أيام)</p>
-            <p class="text-2xl font-extrabold text-navy-900 font-heading" id="stat-streak">0</p>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl">🎯</div>
-          <div>
-            <p class="text-xs text-slate-500 font-semibold">تحقيق الهدف السنوي</p>
-            <p class="text-2xl font-extrabold text-navy-900 font-heading" id="stat-goal-percent">0%</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Reader Profile Card -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 lg:col-span-1">
-          <div class="flex items-center justify-between mb-4 border-b pb-3">
-            <h2 class="text-lg font-bold text-navy-900 flex items-center gap-2">
-              <span>👤</span> ملف القارئ الشخصي
-            </h2>
-            <span class="text-xs bg-gold-100 text-amber-800 px-2.5 py-1 rounded-full font-semibold" id="profile-rank-badge">قارئ ناشئ</span>
-          </div>
-
-          <form id="profile-form" onsubmit="saveProfile(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">اسم القارئ</label>
-              <input type="text" id="reader-name" placeholder="أدخل اسمك الكريم..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-turquoise-500 focus:ring-2 focus:ring-turquoise-500/20 outline-none text-sm" required />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">الهدف السنوي (عدد الكتب)</label>
-              <input type="number" id="reader-goal" min="1" max="500" value="12" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-turquoise-500 focus:ring-2 focus:ring-turquoise-500/20 outline-none text-sm" required />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">المجال القرائي المفضل</label>
-              <select id="reader-genre" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-turquoise-500 outline-none text-sm bg-white">
-                <option value="تطوير الذات والقيادة">تطوير الذات والقيادة</option>
-                <option value="التربية والتعليم">التربية والتعليم</option>
-                <option value="الأدب والروايات">الأدب والروايات</option>
-                <option value="التاريخ والسير">التاريخ والسير</option>
-                <option value="العلوم والتقنية">العلوم والتقنية</option>
-                <option value="الفكر والثقافة العامة">الفكر والثقافة العامة</option>
-                <option value="الدين والفقه">الدين والفقه</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">شعاري في القراءة</label>
-              <input type="text" id="reader-motto" placeholder="مثال: القراءة حياة أخرى نعيشها..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-turquoise-500 outline-none text-sm" />
-            </div>
-            <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
-              <span>💾</span> حفظ بيانات الملف
-            </button>
-          </form>
-
-          <!-- Backup & Restore -->
-          <div class="mt-6 pt-4 border-t border-slate-200">
-            <p class="text-xs font-bold text-slate-500 mb-2">النسخ الاحتياطي ونقل البيانات:</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="exportData()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center gap-1">
-                <span>⬇️</span> تصدير نسخة
-              </button>
-              <label class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer">
-                <span>⬆️</span> استيراد نسخة
-                <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Annual Goal & Achievements Progress -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 lg:col-span-2 flex flex-col justify-between space-y-6">
-          <div>
-            <h2 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2 border-b pb-3">
-              <span>🏆</span> لوحة الإنجازات والتقدم السنوي
-            </h2>
-
-            <!-- Progress Bar -->
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 mb-6">
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-sm font-bold text-navy-900">التقدم نحو هدفك السنوي</span>
-                <span class="text-sm font-bold text-turquoise-600" id="goal-fraction-text">0 من 12 كتاباً</span>
-              </div>
-              <div class="w-full bg-slate-200 rounded-full h-3.5 overflow-hidden">
-                <div id="goal-progress-bar" class="bg-gradient-to-l from-turquoise-500 to-navy-800 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
-              </div>
-              <p class="text-xs text-slate-500 mt-2" id="goal-motivational-note">ابدأ بتسجيل كتابك الأول لتنطلق في تحقيق هدفك!</p>
-            </div>
-
-            <!-- Badges Grid -->
-            <h3 class="text-sm font-bold text-slate-700 mb-3">أوسمة الإنجاز القرائي:</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="badges-container">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Quick Action Banner -->
-          <div class="bg-navy-900 text-white rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h4 class="font-bold text-gold-400 text-base">هل تقرأ كتاباً في الوقت الحالي؟</h4>
-              <p class="text-xs text-slate-300 mt-1">سجّله الآن وتابع رقم الصفحة التي تتوقف عندها يومياً.</p>
-            </div>
-            <button onclick="switchTab('current')" class="bg-turquoise-600 hover:bg-turquoise-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shrink-0">
-              + متابعة القراءة الحالية
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: CURRENTLY READING ==================== -->
-    <section id="view-current" class="tab-view hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-navy-900">الكتب التي أقرأها حالياً</h2>
-          <p class="text-sm text-slate-500">سجّل الكتاب الذي بين يديك، وحدّث رقم الصفحة التي وصلت إليها بسهولة.</p>
-        </div>
-        <button onclick="openAddBookModal('reading')" class="bg-turquoise-600 hover:bg-turquoise-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 self-start">
-          <span>+</span> إضافة كتاب أقرأه الآن
-        </button>
-      </div>
-
-      <div id="current-books-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: COMPLETED LIBRARY ==================== -->
-    <section id="view-library" class="tab-view hidden space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-navy-900">مكتبة الكتب المنجزة (المرجع المعرفي)</h2>
-          <p class="text-sm text-slate-500">أرشيفك الخاص للكتب التي أتممت قراءتها مع ملخصاتك وأهم الفوائد والاقتباسات.</p>
-        </div>
-        <button onclick="openAddBookModal('completed')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 self-start">
-          <span>+</span> تسجيل كتاب منجز سابقاً
-        </button>
-      </div>
-
-      <!-- Search & Filter Bar -->
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row gap-3">
-        <div class="relative flex-grow">
-          <input type="text" id="library-search" oninput="renderLibrary()" placeholder="ابحث باسم الكتاب، المؤلف، أو كلمة في الملخص..." class="w-full pl-4 pr-10 py-2 rounded-xl border border-slate-300 focus:border-turquoise-500 outline-none text-sm" />
-          <span class="absolute right-3.5 top-2.5 text-slate-400">🔍</span>
-        </div>
-        <select id="library-filter-category" onchange="renderLibrary()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none">
-          <option value="all">جميع التصنيفات</option>
-          <option value="تطوير الذات والقيادة">تطوير الذات والقيادة</option>
-          <option value="التربية والتعليم">التربية والتعليم</option>
-          <option value="الأدب والروايات">الأدب والروايات</option>
-          <option value="التاريخ والسير">التاريخ والسير</option>
-          <option value="العلوم والتقنية">العلوم والتقنية</option>
-          <option value="الفكر والثقافة العامة">الفكر والثقافة العامة</option>
-          <option value="الدين والفقه">الدين والفقه</option>
-        </select>
-      </div>
-
-      <div id="completed-books-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: REMINDER & TIMER ==================== -->
-    <section id="view-timer" class="tab-view hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Reminder Settings -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
-          <h2 class="text-xl font-bold text-navy-900 mb-2 flex items-center gap-2">
-            <span>⏰</span> إعدادات التذكير اليومي للقراءة
-          </h2>
-          <p class="text-sm text-slate-500 mb-5">حدد الوقت المناسب لك يومياً ومدة القراءة المستهدفة لتصلك رسالة تذكير تلقائية.</p>
-
-          <form onsubmit="saveReminderSettings(event)" class="space-y-4">
-            <div class="flex items-center justify-between bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-              <div>
-                <p class="font-bold text-sm text-navy-900">تفعيل التذكير اليومي</p>
-                <p class="text-xs text-slate-500">تنبيه صوتي وبصري عند حلول موعد القراءة</p>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="reminder-enabled" class="sr-only peer" checked>
-                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-turquoise-600"></div>
-              </label>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">وقت القراءة اليومي</label>
-                <input type="time" id="reminder-time" value="21:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-turquoise-500 outline-none text-sm font-bold" required />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">مدة القراءة اليومية (بالدقائق)</label>
-                <select id="reminder-duration" onchange="syncTimerWithSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-turquoise-500 outline-none text-sm font-bold bg-white">
-                  <option value="15">15 دقيقة</option>
-                  <option value="20">20 دقيقة</option>
-                  <option value="30" selected>30 دقيقة</option>
-                  <option value="45">45 دقيقة</option>
-                  <option value="60">60 دقيقة (ساعة)</option>
-                  <option value="90">90 دقيقة</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-2">
-              <button type="submit" class="flex-grow bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 px-4 rounded-xl transition">
-                💾 حفظ إعدادات التذكير
-              </button>
-              <button type="button" onclick="requestNotificationPermission()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 px-3.5 rounded-xl transition">
-                🔔 تفعيل إشعارات المتصفح
-              </button>
-            </div>
-          </form>
-
-          <div class="mt-5 p-3.5 rounded-xl bg-turquoise-100/50 border border-turquoise-500/30 text-xs text-navy-800 flex items-center gap-2">
-            <span>📌</span>
-            <span id="reminder-status-summary">موعدك اليومي مضبوط على الساعة 21:00 لمدة 30 دقيقة.</span>
-          </div>
-        </div>
-
-        <!-- Interactive Reading Focus Timer -->
-        <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-lg flex flex-col items-center justify-between text-center relative overflow-hidden">
-          <div class="w-full flex justify-between items-center border-b border-slate-700/70 pb-3">
-            <span class="text-sm font-bold text-gold-400">⏱️ مؤقت جلسة القراءة المركّزة</span>
-            <span class="text-xs bg-navy-800 px-2.5 py-1 rounded-full text-slate-300" id="timer-target-label">الهدف: 30 دقيقة</span>
-          </div>
-
-          <div class="my-8">
-            <div class="text-6xl sm:text-7xl font-extrabold font-heading tracking-wider text-white" id="timer-display">30:00</div>
-            <p class="text-xs text-turquoise-400 mt-2" id="timer-subtext">اضغط «بدء القراءة» لبدء احتساب جلستك اليومية</p>
-          </div>
-
-          <div class="flex items-center gap-3 w-full max-w-sm">
-            <button onclick="startTimer()" id="btn-timer-start" class="flex-1 bg-turquoise-600 hover:bg-turquoise-500 text-white font-bold py-3 rounded-xl transition shadow">
-              ▶️ بدء القراءة
-            </button>
-            <button onclick="pauseTimer()" id="btn-timer-pause" class="hidden flex-1 bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold py-3 rounded-xl transition shadow">
-              ⏸️ إيقاف مؤقت
-            </button>
-            <button onclick="resetTimer()" class="bg-navy-800 hover:bg-navy-700 border border-slate-600 text-slate-200 font-bold py-3 px-4 rounded-xl transition">
-              🔄 إعادة
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: READING TIPS ==================== -->
-    <section id="view-tips" class="tab-view hidden space-y-6">
-      <div class="bg-gradient-to-l from-navy-900 to-navy-800 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-gold-400">دليل القراءة الفعّالة وبناء العادة</h2>
-          <p class="text-sm text-slate-300 mt-1">خطوات عملية مجربة تساعدك على الاستمرارية، الفهم العميق، وتلخيص ما تقرأ.</p>
-        </div>
-        <button onclick="showRandomTip()" class="bg-turquoise-600 hover:bg-turquoise-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition shrink-0">
-          ✨ نصيحة عشوائية ملهمة
-        </button>
-      </div>
-
-      <div id="random-tip-box" class="hidden bg-amber-50 border-r-4 border-gold-500 p-4 rounded-xl text-navy-900 shadow-sm">
-        <p class="font-bold text-sm text-amber-800 mb-1">💡 إشراقة قرائية:</p>
-        <p class="text-sm" id="random-tip-text"></p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
-          <div class="w-10 h-10 rounded-lg bg-turquoise-100 text-turquoise-600 flex items-center justify-center text-xl mb-3">1️⃣</div>
-          <h3 class="font-bold text-navy-900 mb-2">قاعدة الـ 15 دقيقة يومياً</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">لا تنتظر ساعات الفراغ الطويلة؛ القراءة لمدة 15 إلى 20 دقيقة يومياً بانتظام كفيلة بإنهاء أكثر من 15 كتاباً في العام الواحد.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
-          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-3">2️⃣</div>
-          <h3 class="font-bold text-navy-900 mb-2">اقرأ ومعك قلم أو مفكرة</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">تدوين الفكرة الرئيسية لكل فصل في 3 أسطر داخل هذا التطبيق يضاعف نسبة تذكرك لمحتوى الكتاب ويحوله إلى مرجع شخصي.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
-          <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-3">3️⃣</div>
-          <h3 class="font-bold text-navy-900 mb-2">اربط القراءة بعادة ثابتة</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">اجعل القراءة مرتبطة بوقت محدد مثل: بعد صلاة الفجر، مع قهوة المساء، أو قبل النوم بـ 30 دقيقة بعيداً عن الجوال.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
-          <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-3">4️⃣</div>
-          <h3 class="font-bold text-navy-900 mb-2">لا تتردد في ترك الكتاب غير المناسب</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">إذا قرأت 50 صفحة ولم تجد فائدة أو متعة، انتقل لكتاب آخر؛ الحياة أقصر من أن تقضيها في كتاب لا يضيف لك.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
-          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-3">5️⃣</div>
-          <h3 class="font-bold text-navy-900 mb-2">تصفح الفهرس والمقدمة أولاً</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">أخذ نظرة شاملة على فهرس الكتاب وخاتمته قبل البدء يمنح عقلك خريطة ذهنية واضحة تسهل استيعاب التفاصيل.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
-          <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-3">6️⃣</div>
-          <h3 class="font-bold text-navy-900 mb-2">طبّق فكرة واحدة من كل كتاب</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">القراءة الحقيقية تُقاس بالأثر؛ اختر فكرة عملية واحدة من كل كتاب تكتبه في ملخصك وابدأ بتطبيقها في حياتك أو عملك.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== FOOTER WITH CREATOR ATTRIBUTION ==================== -->
-  <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-      <div class="flex items-center gap-2">
-        <span class="text-gold-400 font-bold">رفيق القراءة</span>
-        <span>|</span>
-        <span>إعداد وتطوير: <strong class="text-white">علي العبود</strong></span>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="https://wa.me/966569366696" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-navy-800 hover:bg-emerald-700/40 border border-slate-700 px-3 py-1.5 rounded-lg text-xs text-white transition">
-          <span>📱</span> واتساب: <span dir="ltr" class="font-bold text-emerald-400">0569366696</span>
-        </a>
-        <a href="https://x.com/Ali7nox" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 bg-navy-800 hover:bg-sky-700/40 border border-slate-700 px-3 py-1.5 rounded-lg text-xs text-white transition">
-          <span>𝕏</span> منصة إكس: <span dir="ltr" class="font-bold text-sky-400">@Ali7nox</span>
-        </a>
-      </div>
-    </div>
-    <div id="visit-counter" class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 pb-5 text-xs">
-      <span class="font-bold text-gold-400">عدد الزيارات</span>
-      <span class="text-slate-300">اليوم / الإجمالي</span>
-      <img
-        class="h-5 w-auto max-w-full"
-        src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh"
-        alt="عدد الزيارات اليوم والإجمالي"
-        height="20"
-        referrerpolicy="no-referrer">
-    </div>
-  </footer>
-
-  <!-- ==================== MODAL: ADD / EDIT BOOK ==================== -->
-  <div id="book-modal" class="fixed inset-0 bg-navy-900/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 class="text-lg font-bold text-navy-900" id="book-modal-title">إضافة كتاب جديد</h3>
-        <button onclick="closeModal('book-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
-      </div>
-
-      <form id="book-form" onsubmit="saveBook(event)" class="space-y-4">
-        <input type="hidden" id="book-id" />
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">حالة القراءة</label>
-          <select id="book-status" onchange="toggleBookFormFields()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50">
-            <option value="reading">📖 أقرأه حالياً (متابعة التقدم)</option>
-            <option value="completed">✅ أتممت قراءته (إضافة للمكتبة المنجزة)</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">اسم الكتاب *</label>
-            <input type="text" id="book-title" placeholder="مثال: العادات الذرية" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-turquoise-500" required />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">اسم المؤلف *</label>
-            <input type="text" id="book-author" placeholder="مثال: جيمس كلير" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-turquoise-500" required />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">التصنيف</label>
-            <select id="book-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="تطوير الذات والقيادة">تطوير الذات والقيادة</option>
-              <option value="التربية والتعليم">التربية والتعليم</option>
-              <option value="الأدب والروايات">الأدب والروايات</option>
-              <option value="التاريخ والسير">التاريخ والسير</option>
-              <option value="العلوم والتقنية">العلوم والتقنية</option>
-              <option value="الفكر والثقافة العامة">الفكر والثقافة العامة</option>
-              <option value="الدين والفقه">الدين والفقه</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">إجمالي الصفحات *</label>
-            <input type="number" id="book-total-pages" min="1" value="200" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-turquoise-500" required />
-          </div>
-          <div id="current-page-wrapper">
-            <label class="block text-xs font-bold text-slate-600 mb-1">توقفت عند صفحة</label>
-            <input type="number" id="book-current-page" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-turquoise-500" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">نبذة مختصرة / ملخص أهم الأفكار والفوائد</label>
-          <textarea id="book-summary" rows="3" placeholder="اكتب ملخصك الشخصي للكتاب أو أهم الفوائد التي خرجت بها ليكون مرجعاً لك..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-turquoise-500"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">اقتباس أعجبك من الكتاب (اختياري)</label>
-          <input type="text" id="book-quote" placeholder="أجمل عبارة استوقفتك في الكتاب..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-turquoise-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">تقييمك للكتاب</label>
-          <select id="book-rating" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-            <option value="5">⭐⭐⭐⭐⭐ (5/5 - استثنائي ومُلهم)</option>
-            <option value="4">⭐⭐⭐⭐ (4/5 - مفيد جداً)</option>
-            <option value="3">⭐⭐⭐ (3/5 - جيد)</option>
-            <option value="2">⭐⭐ (2/5 - أقل من المتوقع)</option>
-            <option value="1">⭐ (1/5 - لم يناسبني)</option>
-          </select>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-3 border-t">
-          <button type="button" onclick="closeModal('book-modal')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
-          <button type="submit" class="px-6 py-2 rounded-xl text-sm font-bold bg-turquoise-600 hover:bg-turquoise-500 text-white shadow">حفظ الكتاب</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: VIEW BOOK REFERENCE ==================== -->
-  <div id="view-book-modal" class="fixed inset-0 bg-navy-900/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between border-b pb-3">
-        <div>
-          <span id="detail-category" class="text-xs bg-turquoise-100 text-turquoise-700 px-2.5 py-0.5 rounded-full font-bold"></span>
-          <h3 class="text-xl font-bold text-navy-900 mt-1" id="detail-title"></h3>
-          <p class="text-sm text-slate-500" id="detail-author"></p>
-        </div>
-        <button onclick="closeModal('view-book-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
-      </div>
-
-      <div class="flex items-center justify-between text-xs bg-slate-50 p-3 rounded-xl border">
-        <span id="detail-pages"></span>
-        <span id="detail-rating" class="font-bold text-amber-500"></span>
-        <span id="detail-date" class="text-slate-500"></span>
-      </div>
-
-      <div>
-        <h4 class="text-sm font-bold text-navy-900 mb-1">📝 الملخص والفوائد المستخلصة:</h4>
-        <p id="detail-summary" class="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl leading-relaxed whitespace-pre-line border border-slate-200/70"></p>
-      </div>
-
-      <div id="detail-quote-box" class="hidden">
-        <h4 class="text-sm font-bold text-navy-900 mb-1">💬 اقتباس مميز:</h4>
-        <blockquote id="detail-quote" class="text-sm italic text-navy-800 bg-amber-50/70 border-r-4 border-gold-500 p-3.5 rounded-xl"></blockquote>
-      </div>
-
-      <div class="flex justify-end pt-2">
-        <button onclick="closeModal('view-book-modal')" class="bg-navy-900 text-white text-sm font-bold px-5 py-2 rounded-xl">إغلاق المرجع</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: ABOUT PROGRAM & CREATOR ==================== -->
-  <div id="about-modal" class="fixed inset-0 bg-navy-900/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
-      <div class="w-16 h-16 rounded-2xl bg-navy-900 border-2 border-gold-500 flex items-center justify-center mx-auto shadow-md">
-        <svg class="w-9 h-9 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-        </svg>
-      </div>
-
-      <div>
-        <h3 class="text-xl font-bold text-navy-900">تطبيق «رفيق القراءة»</h3>
-        <p class="text-xs text-slate-500 mt-1">منصة شخصية ذكية لتنظيم القراءة، متابعة التقدم، وبناء المرجع المعرفي للقارئ.</p>
-      </div>
-
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-right space-y-2.5 text-sm">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-          <span class="text-slate-500">إعداد وتصميم:</span>
-          <span class="font-bold text-navy-900">علي العبود</span>
-        </div>
-        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-          <span class="text-slate-500">تواصل واتساب:</span>
-          <a href="https://wa.me/966569366696" target="_blank" dir="ltr" class="font-bold text-emerald-600 hover:underline">0569366696</a>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-slate-500">حساب منصة إكس (X):</span>
-          <a href="https://x.com/Ali7nox" target="_blank" dir="ltr" class="font-bold text-sky-600 hover:underline">@Ali7nox</a>
-        </div>
-      </div>
-
-      <p class="text-[11px] text-slate-400">جميع بياناتك وكتبك تُحفظ تلقائياً وبخصوصية تامة على جهازك.</p>
-
-      <button onclick="closeModal('about-modal')" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl transition">حسناً</button>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-5 bg-navy-900 text-white border border-gold-500/50 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold hidden items-center gap-2 z-50 transition-all">
-    <span id="toast-icon">✅</span>
-    <span id="toast-msg">تم الحفظ بنجاح</span>
-  </div>
-
-  <script>
-    // ==================== STATE MANAGEMENT ====================
-    const STORAGE_KEY = 'rafeeq_alqiraa_data_v1';
-
-    let appState = {
-      profile: {
-        name: '',
-        goal: 12,
-        genre: 'تطوير الذات والقيادة',
-        motto: 'القراءة حياة أخرى نعيشها',
-        streak: 0,
-        lastReadDate: null
-      },
-      books: [],
-      reminder: {
-        enabled: true,
-        time: '21:00',
-        duration: 30,
-        lastNotifiedDate: null
-      }
-    };
-
-    const readingTips = [
-      "خصص مكاناً هادئاً ومريحاً للقراءة؛ سيعطيك عقلك إشارة فورية بالتركيز بمجرد الجلوس فيه.",
-      "احتفظ بكتاب ورقي أو إلكتروني معك دائماً لاستثمار أوقات الانتظار القصيرة.",
-      "ناقش ما تقرأه مع صديق أو زميل؛ الشرح للآخرين يرسّخ المعلومات في الذاكرة طويلة المدى.",
-      "لا تجعل هدفك إنهاء عدد صفحات كبير بسرعة، بل اجعل هدفك الخروج بفكرة واحدة تغيّر نظرتك للأفضل.",
-      "مراجعة ملخصات كتبك القديمة مرة كل شهر تعيد إحياء كنوزك المعرفية وتمنع نسيانها."
-    ];
-
-    // Load Data from LocalStorage
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          appState = { ...appState, ...parsed };
-        } catch (e) {
-          console.error('Error parsing saved state', e);
-        }
-      } else {
-        // Sample starter book so user sees how it works immediately
-        appState.books = [
-          {
-            id: 'sample-1',
-            title: 'العادات الذرية',
-            author: 'جيمس كلير',
-            category: 'تطوير الذات والقيادة',
-            totalPages: 320,
-            currentPage: 115,
-            status: 'reading',
-            summary: 'يتحدث الكتاب عن أثر التحسينات الصغيرة بنسبة 1% يومياً وكيفية بناء العادات الإيجابية والتخلص من السلبية.',
-            quote: 'أنت لا ترتقي إلى مستوى أهدافك، بل تهبط إلى مستوى أنظمتك.',
-            rating: 5,
-            updatedAt: new Date().toLocaleDateString('ar-SA')
-          }
-        ];
-        saveState();
-      }
+<dialog id="onboarding" aria-labelledby="welcome-title"><div class="dialog-body">
+<div class="dialog-title"><p class="kicker">رفيق القراءة</p><h1 id="welcome-title">رحلتك تبدأ بصفحة</h1><p class="muted">اقرأ على مهلك، واحفظ الكتب اللي أحببتها، واستعد تشاركها مع غيرك.</p></div>
+<form id="welcome-form"><div class="fields"><label>بأي اسم نناديك؟ <input name="nickname" maxlength="24" required autocomplete="off" placeholder="مثال: قارئ الغد"></label><label>كم دقيقة تقرأ في اليوم؟ <select name="daily"><option value="5">٥ دقائق</option><option value="10" selected>١٠ دقائق</option><option value="15">١٥ دقيقة</option><option value="20">٢٠ دقيقة</option><option value="30">٣٠ دقيقة</option></select></label></div><p class="privacy">استخدم اسمًا مستعارًا. لا نحتاج اسمك الكامل أو رقمك. سجلك محفوظ في هذا المتصفح.</p><button class="btn full form-actions">ابدأ رحلتي</button></form><button class="btn alt full form-actions" id="welcome-import" type="button">عندي نسخة احتياطية</button><input type="file" id="welcome-file" accept="application/json,.json" hidden>
+</div></dialog>
+<dialog id="book-dialog" aria-labelledby="book-heading"><div class="dialog-body">
+<div class="dialog-title row"><h2 id="book-heading">أضف كتابًا</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
+<form id="book-form"><input type="hidden" name="bookid"><div class="fields">
+<label>حالة الكتاب<select name="status"><option value="reading">أقرأ الآن</option><option value="completed">قرأته</option></select></label>
+<label>عنوان الكتاب <input name="title" maxlength="180" required></label>
+<label>المؤلف <input name="author" maxlength="120"></label>
+<div class="field-row"><label>عدد الصفحات <input name="totalPages" type="number" min="1" max="100000" inputmode="numeric"></label><label id="book-page-field">آخر صفحة وصلت لها <input name="currentPage" type="number" min="0" max="100000" inputmode="numeric"></label><label id="book-date-field" hidden>تاريخ الانتهاء <input name="completedDate" type="date"></label></div>
+<details id="optional"><summary>تفاصيل إضافية (اختياري)</summary><div class="fields">
+<label>التصنيف <input name="category" maxlength="60"></label>
+<label>تقييمك <select name="rating"><option value="">بدون تقييم</option><option value="5">٥ من ٥</option><option value="4">٤ من ٥</option><option value="3">٣ من ٥</option><option value="2">٢ من ٥</option><option value="1">١ من ٥</option></select></label>
+<label>ملخّصي <textarea name="summary" maxlength="5000" placeholder="وش الفكرة اللي بتتذكرها؟"></textarea></label>
+<label>اقتباس أعجبني <textarea name="quote" maxlength="1500"></textarea></label>
+</div></details>
+</div><div class="actions form-actions"><button class="btn">احفظ الكتاب</button><button class="btn alt" type="button" data-close>إلغاء</button></div></form>
+</div></dialog>
+<dialog id="details-dialog" aria-labelledby="detail-title"><div class="dialog-body"><div class="dialog-title row"><h2 id="detail-title">تفاصيل الكتاب</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div><div id="detail-body" class="fields"></div></div></dialog>
+<dialog id="session-dialog" aria-labelledby="session-heading"><div class="dialog-body">
+<div class="dialog-title row"><h2 id="session-heading">جلسة القراءة</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
+<form id="session-form"><div class="fields">
+<label>وش بتقرأ؟ <select name="book"></select></label>
+<div id="timer-pane"><div class="clock" id="clock" dir="ltr">00:00</div><p class="small muted">شغّل المؤقت أثناء القراءة، أو اكتب الدقائق يدويًا بعد ما تخلص.</p><button type="button" class="btn link" id="timer-toggle">ابدأ المؤقت</button></div>
+<div class="field-row"><label id="session-date-field" hidden>تاريخ الجلسة <input name="date" type="date"></label><label>كم دقيقة قرأت؟ <input name="minutes" type="number" min="1" max="1440" required inputmode="numeric"></label><label id="session-page-field">آخر صفحة وصلت لها <input name="page" type="number" min="0" max="100000" inputmode="numeric"></label></div>
+</div><div class="actions form-actions"><button class="btn" id="save-session">احفظ الجلسة</button><button class="btn alt" type="button" data-close>إلغاء</button></div></form></div></dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-body">
+<div class="dialog-title row"><h2 id="settings-title">ملفي والإعدادات</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
+<form id="settings-form"><div class="fields">
+<label>اسمك المستعار <input name="nickname" maxlength="24" required></label>
+<div class="field-row"><label>هدف الدقائق يوميًا <input name="daily" type="number" min="1" max="180" required inputmode="numeric"></label><label>هدف الجلسات أسبوعيًا <input name="weekly" type="number" min="1" max="30" required inputmode="numeric"></label></div>
+<details><summary>التذكير والتفضيلات</summary><div class="fields">
+<label>التذكير أثناء فتح الصفحة<select name="reminder"><option value="off">متوقف</option><option value="on">مفعّل</option></select></label>
+<label>وقت التذكير <input name="reminderTime" type="time"></label>
+<small class="muted">يظهر التنبيه داخل الصفحة فقط.</small>
+<label>هدف الكتب السنوي (اختياري) <input name="annual" type="number" min="1" max="10000" inputmode="numeric"></label>
+<label>تصنيفي المفضل (اختياري) <input name="genre" maxlength="100"></label>
+<label>عبارتي المفضلة (اختياري) <input name="motto" maxlength="200"></label>
+</div></details>
+</div><button class="btn form-actions">احفظ التغييرات</button></form>
+<p class="privacy">بيانات الكتب والتقدّم على هذا المتصفح فقط. نزّل نسخة احتياطية قبل تغيير الجهاز أو حذف بيانات المتصفح.</p>
+<div class="actions form-actions"><button class="btn link" id="export">نزّل نسخة احتياطية</button><button class="btn alt" id="import-btn">استرجع نسخة</button><input type="file" id="import" accept="application/json,.json" hidden></div>
+</div></dialog>
+<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-body"><div class="dialog-title row"><h2 id="about-title">عن رفيق القراءة</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
+<p>مبادرة مجتمعية وعائلية للقراء من ١٠ إلى ١٨ سنة، تستلهم تجربة أ. علي العبود في التطوّع في المكتبة المركزية بالرميلة والأنشطة العائلية في منتدى صلة راحم.</p><p class="sub">هدفنا نقرأ باستمرار، ونوثّق ما قرأناه، ونستعد للمشاركة في محافل القراءة.</p>
+<div class="form-actions" role="group" aria-label="تواصل مع أ. علي العبود">
+<h3>تواصل مع أ. علي العبود</h3>
+<div class="actions" style="margin-top:8px">
+<a class="btn link" href="mailto:Ali7nox@gmail.com">البريد: <bdi dir="ltr">Ali7nox@gmail.com</bdi></a>
+<a class="btn alt" href="https://x.com/Ali7nox" target="_blank" rel="noopener noreferrer">إكس: <bdi dir="ltr">@Ali7nox</bdi></a>
+</div>
+</div></div></dialog>
+<script>
+'use strict';
+const KEY = 'rafeeq_alqiraa_data_v1';
+const AR = new Intl.NumberFormat('ar-SA-u-nu-arab');
+const DATE = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab', {day:'numeric',month:'long',year:'numeric'});
+const $ = id => document.getElementById(id);
+const field = (id, name) => $(id).elements.namedItem(name);
+const plain = x => x != null && typeof x === 'object' && !Array.isArray(x);
+const text = (x, max=5000) => typeof x === 'string' ? x.trim().slice(0,max) : '';
+const stored = x => typeof x === 'string' ? x : '';
+const whole = (x, fallback=0, min=0, max=100000) => x !== '' && x != null && Number.isFinite(Number(x)) ? Math.max(min, Math.min(max, Math.trunc(Number(x)))) : fallback;
+const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2,11);
+function dateKey(d=new Date()){
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function validDate(s){
+  if (typeof s!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+  const d=new Date(s+'T12:00:00');
+  return !isNaN(d) && dateKey(d)===s ? s : '';
+}
+function pretty(s){return validDate(s) ? DATE.format(new Date(s+'T12:00:00')) : '';}
+function simpleName(s){return text(s,24);}
+function normalize(data){
+  const src=plain(data)?data:{};
+  const p=plain(src.profile)?src.profile:{};
+  const r=plain(src.reminder)?src.reminder:{};
+  const seen=new Set();
+  const books=(Array.isArray(src.books)?src.books:[]).filter(plain).map(b=>{
+    let id=text(b.id,200)||uid();
+    if(seen.has(id))id=uid();seen.add(id);
+    const pages=whole(b.totalPages);
+    const page=whole(b.currentPage,0,0,pages||100000);
+    return {...b,id,title:stored(b.title).trim()?stored(b.title):'كتاب دون عنوان',author:stored(b.author),status:b.status==='completed'?'completed':'reading',
+      totalPages:pages||null,currentPage:page,category:stored(b.category),summary:stored(b.summary),quote:stored(b.quote),
+      rating:whole(b.rating,0,0,5)||null,completedDate:validDate(b.completedDate)};
+  });
+  const sessions=(Array.isArray(src.sessions)?src.sessions:[]).filter(plain).map(s=>({
+    id:text(s.id,200)||uid(),date:validDate(s.date),minutes:whole(s.minutes,0,0,1440),bookId:text(s.bookId,200),
+    bookTitle:text(s.bookTitle,180),page:s.page==null?null:whole(s.page)
+  })).filter(s=>s.date&&s.minutes);
+  return {...src,profile:{...p,name:stored(p.name),dailyMinutes:whole(p.dailyMinutes,10,1,180),weeklySessions:whole(p.weeklySessions,3,1,30)},
+    books,sessions,reminder:{...r,enabled:r.enabled===true,time:/^\d{2}:\d{2}$/.test(r.time||'')?r.time:'20:00'}};
+}
+let state, oldRaw=null, corrupted=false, storageError=false;
+try{
+  oldRaw=localStorage.getItem(KEY);
+  const loaded=oldRaw===null?{}:JSON.parse(oldRaw);
+  if(oldRaw!==null && (!plain(loaded) || !Array.isArray(loaded.books)))corrupted=true;
+  state=normalize(corrupted?{}:loaded);
+}catch(e){
+  if(oldRaw!==null)corrupted=true;else storageError=true;
+  state=normalize({});
+}
+let filter='reading';
+let view='today';
+let toastID=0;
+let sessionBookMap=[];
+let runningAt=null, elapsed=0, timerTicker=null, mode='live', discardOK=false;
+const sorts=(a,b)=>String(b.lastOpened||'').localeCompare(String(a.lastOpened||''));
+function notice(){
+  const box=$('storage-note');
+  box.hidden=!(storageError||corrupted);
+  box.textContent=corrupted?'لم نستطع قراءة السجل القديم. لم نكتب فوقه. من الإعدادات يمكنك تنزيله أو استرجاع نسخة صالحة.':
+    'المتصفح لا يسمح بالحفظ الآن. سجلك قد يضيع عند الإغلاق؛ نزّل نسخة احتياطية قبل الخروج.';
+}
+function toast(msg){
+  clearTimeout(toastID);const el=$('toast');el.textContent=msg;el.hidden=false;
+  toastID=setTimeout(()=>el.hidden=true,3500);
+}
+function save(){
+  if(!corrupted)try{localStorage.setItem(KEY,JSON.stringify(state));storageError=false;}
+  catch(e){storageError=true;}
+  render();
+}
+function announce(msg){toast(storageError||corrupted ? msg+' في هذه الجلسة فقط.' : msg);}
+function make(tag, cls, s){
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(s!==undefined)n.textContent=s;
+  return n;
+}
+function btn(s, act, variant='alt'){
+  const b=make('button','btn '+variant,s);b.type='button';b.addEventListener('click',act);return b;
+}
+function open(id){const el=$(id);if(!el.open)el.showModal();}
+function close(id){const el=$(id);if(el.open)el.close();}
+function switchView(next, focus=true){
+  if(!['today','library','progress','events'].includes(next))next='today';
+  view=next;
+  document.querySelectorAll('main > section').forEach(e=>e.hidden=e.id!=='page-'+view);
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    if(b.dataset.nav===next)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
+  if(focus){
+    window.scrollTo(0,0);
+    $(view==='today'?'hello':view+'-title').focus({preventScroll:true});
+  }
+}
+function countDate(days=0){
+  const d=new Date();d.setDate(d.getDate()+days);return dateKey(d);
+}
+function weekStart(){return countDate(-new Date().getDay());}
+function n(v){return AR.format(v);}
+function labelBook(b){
+  return [b.author,b.totalPages?n(b.totalPages)+' صفحة':null,b.category].filter(Boolean).join(' · ');
+}
+function bookPage(b){
+  if(b.status==='completed')return pretty(b.completedDate)?'أُنجز في '+pretty(b.completedDate):
+    (b.updatedAt?'آخر تحديث: '+text(b.updatedAt,60):'كتاب منجز');
+  return b.currentPage?'آخر صفحة: '+n(b.currentPage)+(b.totalPages?' من '+n(b.totalPages):''):'لم تسجّل صفحات بعد';
+}
+function showBar(el, val, max){
+  el.setAttribute('aria-valuemin','0');el.setAttribute('aria-valuemax',String(max));
+  el.setAttribute('aria-valuenow',String(Math.min(val,max)));
+  el.firstElementChild.style.width=Math.min(100,val*100/max)+'%';
+}
+function renderToday(){
+  $('hello').textContent=state.profile.name?'أهلًا، '+state.profile.name+'!':'أهلًا يا قارئ!';
+  const mins=state.sessions.filter(s=>s.date===dateKey()).reduce((v,s)=>v+s.minutes,0);
+  const target=state.profile.dailyMinutes;
+  $('today-minutes').textContent=n(mins)+' / '+n(target)+' دقائق';
+  $('today-hint').textContent=mins>=target?'أحسنت! حققت هدفك اليوم.':'تقدر تقسّم هدفك على أكثر من جلسة.';
+  showBar($('today-bar'),mins,target);
+  const active=state.books.filter(b=>b.status==='reading').sort(sorts);
+  const spot=$('todaybook');spot.replaceChildren();
+  const b=active[0];
+  if(b){
+    spot.append(make('p','muted',b.title),make('p','small muted',bookPage(b)));
+    const a=make('div','actions goal-actions');
+    a.append(btn('تابع هذا الكتاب',()=>session('live',b.id),'link'));
+    if(active.length>1)a.append(btn('كتاب آخر',()=>{filter='reading';renderLibrary();switchView('library');}));
+    spot.append(a);
+  }else{
+    spot.append(make('p','small muted','أضف كتابك الأول وتابع من الصفحة اللي توقفت عندها.'),btn('أضف كتابًا',()=>bookEditor(null,'reading'),'link'));
+  }
+}
+function empty(title, desc, action){
+  const e=make('div','empty');e.append(make('h3','',title),make('p','',desc));if(action)e.append(action);return e;
+}
+function renderLibrary(){
+  const wrap=$('books');wrap.replaceChildren();
+  const now=state.books.filter(b=>b.status==='reading');
+  const done=state.books.filter(b=>b.status==='completed');
+  $('count-reading').textContent='('+n(now.length)+')';
+  $('count-completed').textContent='('+n(done.length)+')';
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+  const search=text($('search').value,200).toLocaleLowerCase('ar');
+  const subset=(filter==='reading'?now:done).filter(b=>[b.title,b.author].join(' ').toLocaleLowerCase('ar').includes(search));
+  if(!subset.length){
+    wrap.append(search?empty('ما لقينا كتابًا','جرّب عنوانًا أو اسم مؤلف مختلفًا.'):
+      empty(filter==='reading'?'رفّك ينتظر أول كتاب':'سجّل كتابًا قرأته',filter==='reading'?'تقدر تتابع أكثر من كتاب في الوقت نفسه.':'حتى الكتب اللي قرأتها قبل استخدام رفيق القراءة تقدر تضيفها.',
+      btn(filter==='reading'?'أضف كتابك الأول':'أضف كتابًا قرأته',()=>bookEditor(null,filter),'link')));
+    return;
+  }
+  for(const b of subset){
+    const card=make('article','panel book');
+    card.append(make('h3','',b.title));
+    if(labelBook(b))card.append(make('p','small muted',labelBook(b)));
+    card.append(make('p','small muted',bookPage(b)));
+    if(b.status==='reading'&&b.totalPages){
+      const bar=make('div','bar');bar.append(make('span'));bar.setAttribute('role','progressbar');
+      bar.setAttribute('aria-label','تقدّم القراءة في '+b.title);showBar(bar,b.currentPage,b.totalPages);
+      card.append(bar);
     }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      renderAll();
+    const actions=make('div','buttons');
+    if(b.status==='reading')actions.append(btn('تابع القراءة',()=>session('live',b.id),'link'));
+    actions.append(btn('التفاصيل',()=>details(b.id)),btn('تعديل',()=>bookEditor(b.id)));
+    card.append(actions);wrap.append(card);
+  }
+}
+function renderProgress(){
+  const weekly=state.sessions.filter(s=>s.date>=weekStart()&&s.date<=dateKey()).length;
+  const goal=state.profile.weeklySessions;
+  $('week-text').textContent=n(weekly)+' من '+n(goal)+' جلسات'+(weekly>=goal?' · حققت الهدف!':'');
+  showBar($('week-bar'),weekly,goal);
+  const done=state.books.filter(b=>b.status==='completed').length;
+  $('stat-finish').textContent=n(done);
+  $('stat-time').textContent=n(state.sessions.reduce((a,s)=>a+s.minutes,0));
+  const yearly=whole(state.profile.goal,0,0,10000);
+  $('year-goal').hidden=!yearly;
+  $('year-goal').textContent=yearly?'هدف الكتب السنوي المحفوظ: '+n(yearly)+' كتابًا.':'';
+  const sessions=$('sessions');sessions.replaceChildren();
+  const latest=[...state.sessions].reverse().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+  if(!latest.length){sessions.append(empty('ما سجّلت جلسات بعد','جلسة قصيرة تكفي عشان تبدأ تشوف تقدّمك.',btn('ابدأ القراءة',()=>session('live'),'link')));return;}
+  latest.forEach(s=>{
+    const e=make('article','panel row');const cl=make('div');
+    cl.append(make('h3','',s.bookTitle||'جلسة قراءة'),make('p','small muted',pretty(s.date)+(s.page!=null?' · صفحة '+n(s.page):'')));
+    e.append(cl,make('span','chip',n(s.minutes)+' دقيقة'));sessions.append(e);
+  });
+}
+function render(){notice();renderToday();renderLibrary();renderProgress();}
+function bookFields(){
+  const past=field('book-form','status').value==='completed';
+  $('book-page-field').hidden=past;$('book-date-field').hidden=!past;
+  field('book-form','currentPage').disabled=past;field('book-form','completedDate').disabled=!past;
+}
+function bookEditor(id,status=filter){
+  const b=state.books.find(x=>x.id===id);
+  const form=$('book-form');form.reset();
+  $('book-heading').textContent=b?'عدّل تفاصيل الكتاب':'أضف كتابًا';
+  const data=b||{status};
+  for(const name of ['status','title','author','totalPages','currentPage','completedDate','category','rating','summary','quote']){
+    const f=field('book-form',name);
+    if(data[name]!=null)f.value=data[name];
+  }
+  field('book-form','title').setCustomValidity('');
+  field('book-form','totalPages').setCustomValidity('');
+  field('book-form','completedDate').max=dateKey();
+  field('book-form','bookid').value=b?.id||'';
+  $('optional').open=false;bookFields();open('book-dialog');field('book-form','title').focus();
+}
+function updateBookPage(b,page,day){
+  b.currentPage=page;b.lastOpened=new Date().toISOString();b.updatedAt=pretty(day);
+  if(b.totalPages&&page>=b.totalPages){b.status='completed';b.completedDate=day;}
+}
+$('book-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.currentTarget;
+  const get=k=>f.elements.namedItem(k).value;
+  const title=text(get('title'),180);
+  const titleBox=field('book-form','title');
+  if(!title){titleBox.setCustomValidity('اكتب عنوان الكتاب.');titleBox.reportValidity();return;}
+  const id=get('bookid');
+  const prev=state.books.find(b=>b.id===id);
+  const keep=(k,max)=>prev&&get(k)===prev[k]?prev[k]:text(get(k),max);
+  const total=whole(get('totalPages'))||null;
+  const rawPage=whole(get('currentPage'));
+  if(get('status')==='reading'&&total&&rawPage>total){
+    field('book-form','totalPages').setCustomValidity('عدد الصفحات أقل من آخر صفحة وصلت لها.');
+    field('book-form','totalPages').reportValidity();return;
+  }
+  const requested=get('status')==='completed';
+  const rightNow=dateKey();
+  const status=requested||(total&&rawPage===total)?'completed':'reading';
+  const completedDate=requested ? validDate(get('completedDate')) : status==='completed'?rightNow:'';
+  const next={...prev,id:prev?.id||uid(),title:keep('title',180),author:keep('author',120),totalPages:total,
+    currentPage:requested?(total||prev?.currentPage||0):rawPage,status,completedDate,
+    category:keep('category',100),rating:whole(get('rating'),0,0,5)||null,
+    summary:keep('summary',5000),quote:keep('quote',1500),lastOpened:prev?.lastOpened||new Date().toISOString(),updatedAt:pretty(rightNow)};
+  if(prev)state.books=state.books.map(b=>b.id===id?next:b);else state.books.unshift(next);
+  filter=status;save();close('book-dialog');switchView('library');
+  announce(status==='completed'?'أُضيف الكتاب إلى «قرأتها»':'حُفظ الكتاب في «أقرأ الآن»');
+});
+field('book-form','status').addEventListener('change',bookFields);
+field('book-form','title').addEventListener('input',e=>e.target.setCustomValidity(''));
+for(const k of ['status','currentPage','totalPages'])field('book-form',k).addEventListener('input',()=>field('book-form','totalPages').setCustomValidity(''));
+function details(id){
+  const b=state.books.find(x=>x.id===id);if(!b)return;
+  $('detail-title').textContent=b.title;
+  const box=$('detail-body');box.replaceChildren();
+  if(labelBook(b))box.append(make('p','muted',labelBook(b)));
+  box.append(make('p','',bookPage(b)));
+  if(b.rating)box.append(make('p','chip','التقييم: '+n(b.rating)+' من ٥'));
+  if(b.summary){box.append(make('h3','','ملخّصي'),make('p','summary',b.summary));}
+  if(b.quote)box.append(make('p','summary','«'+b.quote+'»'));
+  const actions=make('div','actions');
+  actions.append(btn('تعديل',()=>{close('details-dialog');bookEditor(id);},'link'));
+  actions.append(btn('حذف الكتاب',()=>{
+    if(!confirm('تحذف هذا الكتاب من مكتبتك؟ جلسات القراءة السابقة ما تنحذف.'))return;
+    state.books=state.books.filter(x=>x.id!==id);save();close('details-dialog');announce('حُذف الكتاب');
+  },'danger'));
+  box.append(actions);open('details-dialog');
+}
+function sessionFields(){
+  const b=state.books.find(x=>x.id===field('session-form','book').value);
+  const p=field('session-form','page');
+  $('session-page-field').hidden=!b||b.status!=='reading';p.disabled=!b||b.status!=='reading';
+  p.max=String(b?.totalPages||100000);p.value='';p.placeholder=b?.currentPage?String(b.currentPage):'اختياري';
+}
+function session(which,id){
+  mode=which;resetTimer();discardOK=false;
+  const form=$('session-form');form.reset();
+  $('session-heading').textContent=mode==='live'?'جلسة القراءة':'سجّل جلسة سابقة';
+  $('timer-pane').hidden=mode!=='live';
+  $('session-date-field').hidden=mode==='live';
+  const date=field('session-form','date');date.disabled=mode==='live';date.max=dateKey();date.value=dateKey();date.required=mode!=='live';
+  const select=field('session-form','book');select.replaceChildren(make('option','','بدون ربط بكتاب'));select.firstElementChild.value='';
+  sessionBookMap=state.books.filter(b=>mode!=='live'||b.status==='reading');
+  sessionBookMap.forEach(b=>{const o=make('option','',b.title);o.value=b.id;select.append(o);});
+  if(id&&sessionBookMap.some(b=>b.id===id))select.value=id;
+  else if(mode==='live'&&sessionBookMap.length)select.value=[...sessionBookMap].sort(sorts)[0].id;
+  sessionFields();open('session-dialog');
+}
+function seconds(){return elapsed+(runningAt==null?0:Math.max(0,Math.floor((Date.now()-runningAt)/1000)));}
+function tick(){
+  const s=seconds();$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function pauseTimer(){
+  elapsed=seconds();runningAt=null;clearInterval(timerTicker);timerTicker=null;tick();
+  $('timer-toggle').textContent=elapsed?'كمّل المؤقت':'ابدأ المؤقت';
+  if(elapsed)field('session-form','minutes').value=String(Math.min(1440,Math.max(1,Math.round(elapsed/60))));
+}
+function resetTimer(){
+  clearInterval(timerTicker);timerTicker=null;runningAt=null;elapsed=0;tick();$('timer-toggle').textContent='ابدأ المؤقت';
+}
+$('timer-toggle').addEventListener('click',()=>{
+  if(runningAt!=null){pauseTimer();return;}
+  runningAt=Date.now();timerTicker=setInterval(tick,250);$('timer-toggle').textContent='أوقف المؤقت مؤقتًا';tick();
+});
+field('session-form','book').addEventListener('change',sessionFields);
+$('save-session').addEventListener('click',()=>{if(runningAt!=null)pauseTimer();});
+$('session-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(runningAt!=null)pauseTimer();
+  const f=e.currentTarget;
+  const v=k=>f.elements.namedItem(k).value;
+  const b=state.books.find(x=>x.id===v('book'));
+  const date=mode==='live'?dateKey():validDate(v('date'));
+  const mins=whole(v('minutes'),0,0,1440);
+  if(!date||date>dateKey()||!mins)return;
+  const page=b?.status==='reading'&&v('page')!==''?whole(v('page'),0,0,b.totalPages||100000):null;
+  if(page!=null)updateBookPage(b,page,date);else if(b)b.lastOpened=new Date().toISOString();
+  state.sessions.push({id:uid(),date,minutes:mins,bookId:b?.id||'',bookTitle:b?.title||'',page});
+  discardOK=true;resetTimer();save();close('session-dialog');switchView('today');
+  announce('حُفظت جلسة القراءة');
+});
+function closeDialog(d){
+  if(d.id==='session-dialog'&&!discardOK&&(seconds()>0||field('session-form','minutes').value)){
+    if(!confirm('تغلق الجلسة بدون حفظ؟'))return;
+    discardOK=true;resetTimer();
+  }
+  close(d.id);
+}
+$('session-dialog').addEventListener('cancel',e=>{e.preventDefault();closeDialog(e.currentTarget);});
+$('onboarding').addEventListener('cancel',e=>e.preventDefault());
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDialog(b.closest('dialog'))));
+function settings(){
+  const p=state.profile;
+  const vals={nickname:p.name,daily:p.dailyMinutes,weekly:p.weeklySessions,reminder:state.reminder.enabled?'on':'off',reminderTime:state.reminder.time,
+    annual:p.goal||'',genre:p.genre||'',motto:p.motto||''};
+  for(const [k,v] of Object.entries(vals))field('settings-form',k).value=v;
+  field('settings-form','nickname').setCustomValidity('');
+  open('settings-dialog');
+}
+for(const formID of ['welcome-form','settings-form']){
+  const f=$(formID);
+  const box=field(formID,'nickname');
+  box.addEventListener('input',()=>box.setCustomValidity(''));
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=simpleName(box.value);if(!name){box.setCustomValidity('اكتب اسمًا مستعارًا.');box.reportValidity();return;}
+    const v=k=>field(formID,k).value;
+    state.profile={...state.profile,name,dailyMinutes:whole(v('daily'),10,1,180)};
+    if(formID==='settings-form'){
+      Object.assign(state.profile,{weeklySessions:whole(v('weekly'),3,1,30),goal:whole(v('annual'),0,0,10000)||null,genre:text(v('genre'),100),motto:text(v('motto'),200)});
+      state.reminder.enabled=v('reminder')==='on';state.reminder.time=v('reminderTime')||'20:00';
     }
-
-    // ==================== NAVIGATION & MODALS ====================
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
-
-      document.getElementById(`view-${tabName}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`tab-${tabName}`);
-      if (activeBtn) activeBtn.classList.add('tab-active');
-    }
-
-    function openModal(id) {
-      const modal = document.getElementById(id);
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function showToast(msg, icon = '✅') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3000);
-    }
-
-    // ==================== PROFILE & ACHIEVEMENTS ====================
-    function saveProfile(e) {
-      e.preventDefault();
-      appState.profile.name = document.getElementById('reader-name').value.trim();
-      appState.profile.goal = parseInt(document.getElementById('reader-goal').value) || 12;
-      appState.profile.genre = document.getElementById('reader-genre').value;
-      appState.profile.motto = document.getElementById('reader-motto').value.trim();
-      saveState();
-      showToast('تم حفظ بيانات ملف القارئ بنجاح!');
-    }
-
-    function updateStreak() {
-      const today = new Date().toDateString();
-      const last = appState.profile.lastReadDate;
-      if (last === today) return;
-
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-
-      if (last === yesterday.toDateString()) {
-        appState.profile.streak += 1;
-      } else {
-        appState.profile.streak = 1;
-      }
-      appState.profile.lastReadDate = today;
-    }
-
-    function renderDashboard() {
-      const p = appState.profile;
-      document.getElementById('reader-name').value = p.name;
-      document.getElementById('reader-goal').value = p.goal;
-      document.getElementById('reader-genre').value = p.genre;
-      document.getElementById('reader-motto').value = p.motto;
-
-      const greeting = p.name ? `مرحباً بك يا ${p.name} | ${p.motto || 'رحلة قراءة ممتعة'}` : 'مرحباً بك! سجّل اسمك في ملف القارئ';
-      document.getElementById('header-reader-greeting').textContent = greeting;
-
-      const completedBooks = appState.books.filter(b => b.status === 'completed');
-      const totalPagesRead = appState.books.reduce((sum, b) => sum + (b.status === 'completed' ? Number(b.totalPages) : Number(b.currentPage || 0)), 0);
-      const goalPercent = Math.min(100, Math.round((completedBooks.length / (p.goal || 1)) * 100));
-
-      document.getElementById('stat-completed-books').textContent = completedBooks.length;
-      document.getElementById('stat-total-pages').textContent = totalPagesRead.toLocaleString('ar-SA');
-      document.getElementById('stat-streak').textContent = p.streak || 0;
-      document.getElementById('stat-goal-percent').textContent = `${goalPercent}%`;
-
-      document.getElementById('goal-fraction-text').textContent = `${completedBooks.length} من ${p.goal} كتاباً`;
-      document.getElementById('goal-progress-bar').style.width = `${goalPercent}%`;
-
-      // Rank Badge
-      let rank = 'قارئ مبتدئ 🌱';
-      if (completedBooks.length >= 20) rank = 'عاشق المعرفة 👑';
-      else if (completedBooks.length >= 10) rank = 'قارئ متمرس 🏅';
-      else if (completedBooks.length >= 3) rank = 'قارئ مثابر ⭐';
-      document.getElementById('profile-rank-badge').textContent = rank;
-
-      // Motivational Note
-      const noteEl = document.getElementById('goal-motivational-note');
-      if (completedBooks.length >= p.goal) {
-        noteEl.textContent = '🎉 مبارك! لقد حققت هدفك السنوي في القراءة بنجاح باهر!';
-      } else if (completedBooks.length > 0) {
-        noteEl.textContent = `أحسنت! يتبقى لك ${p.goal - completedBooks.length} كتاباً فقط لتحقيق هدفك السنوي.`;
-      }
-
-      // Badges
-      const badges = [
-        { title: 'البداية الموفقة', desc: 'إتمام أول كتاب', icon: '🥉', unlocked: completedBooks.length >= 1 },
-        { title: 'نادي الخمسة', desc: 'إتمام 5 كتب', icon: '🥈', unlocked: completedBooks.length >= 5 },
-        { title: 'قارئ الألف صفحة', desc: 'قراءة 1000 صفحة', icon: '📖', unlocked: totalPagesRead >= 1000 },
-        { title: 'العادة الذهبية', desc: 'التزام 7 أيام متتالية', icon: '🔥', unlocked: (p.streak || 0) >= 7 }
-      ];
-
-      document.getElementById('badges-container').innerHTML = badges.map(b => `
-        <div class="p-3 rounded-xl border text-center transition ${b.unlocked ? 'bg-amber-50/70 border-gold-500/60 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-50 grayscale'}">
-          <div class="text-2xl mb-1">${b.icon}</div>
-          <p class="text-xs font-bold text-navy-900">${b.title}</p>
-          <p class="text-[11px] text-slate-500 mt-0.5">${b.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    // ==================== BOOKS MANAGEMENT ====================
-    function openAddBookModal(defaultStatus = 'reading') {
-      document.getElementById('book-form').reset();
-      document.getElementById('book-id').value = '';
-      document.getElementById('book-status').value = defaultStatus;
-      document.getElementById('book-modal-title').textContent = defaultStatus === 'reading' ? 'تسجيل كتاب أقرأه الآن' : 'إضافة كتاب منجز للمرجع';
-      toggleBookFormFields();
-      openModal('book-modal');
-    }
-
-    function openEditBookModal(id) {
-      const book = appState.books.find(b => b.id === id);
-      if (!book) return;
-
-      document.getElementById('book-id').value = book.id;
-      document.getElementById('book-status').value = book.status;
-      document.getElementById('book-title').value = book.title;
-      document.getElementById('book-author').value = book.author;
-      document.getElementById('book-category').value = book.category;
-      document.getElementById('book-total-pages').value = book.totalPages;
-      document.getElementById('book-current-page').value = book.currentPage || 0;
-      document.getElementById('book-summary').value = book.summary || '';
-      document.getElementById('book-quote').value = book.quote || '';
-      document.getElementById('book-rating').value = book.rating || 5;
-      document.getElementById('book-modal-title').textContent = 'تعديل بيانات الكتاب';
-
-      toggleBookFormFields();
-      openModal('book-modal');
-    }
-
-    function toggleBookFormFields() {
-      const status = document.getElementById('book-status').value;
-      const wrapper = document.getElementById('current-page-wrapper');
-      wrapper.style.display = status === 'reading' ? 'block' : 'none';
-    }
-
-    function saveBook(e) {
-      e.preventDefault();
-      const id = document.getElementById('book-id').value;
-      const status = document.getElementById('book-status').value;
-      const totalPages = Math.max(1, parseInt(document.getElementById('book-total-pages').value) || 1);
-      let currentPage = Math.min(totalPages, Math.max(0, parseInt(document.getElementById('book-current-page').value) || 0));
-
-      if (status === 'completed') currentPage = totalPages;
-
-      const bookData = {
-        id: id || 'book-' + Date.now(),
-        title: document.getElementById('book-title').value.trim(),
-        author: document.getElementById('book-author').value.trim(),
-        category: document.getElementById('book-category').value,
-        totalPages,
-        currentPage,
-        status: currentPage >= totalPages ? 'completed' : status,
-        summary: document.getElementById('book-summary').value.trim(),
-        quote: document.getElementById('book-quote').value.trim(),
-        rating: parseInt(document.getElementById('book-rating').value) || 5,
-        updatedAt: new Date().toLocaleDateString('ar-SA')
-      };
-
-      if (id) {
-        const idx = appState.books.findIndex(b => b.id === id);
-        if (idx !== -1) appState.books[idx] = bookData;
-      } else {
-        appState.books.unshift(bookData);
-      }
-
-      updateStreak();
-      saveState();
-      closeModal('book-modal');
-      showToast(bookData.status === 'completed' ? '🎉 رائع! تم حفظ الكتاب في مكتبة الكتب المنجزة' : '📖 تم حفظ الكتاب في قائمة القراءة الحالية');
-    }
-
-    function updateProgress(id, newPage) {
-      const book = appState.books.find(b => b.id === id);
-      if (!book) return;
-
-      const page = Math.min(book.totalPages, Math.max(0, parseInt(newPage) || 0));
-      book.currentPage = page;
-      book.updatedAt = new Date().toLocaleDateString('ar-SA');
-      updateStreak();
-
-      if (page >= book.totalPages) {
-        book.status = 'completed';
-        showToast(`🎉 مبارك! أتممت قراءة كتاب «${book.title}» ونُقل لمكتبتك المنجزة!`);
-      } else {
-        showToast(`تم تحديث التوقف عند صفحة ${page}`);
-      }
-      saveState();
-    }
-
-    function deleteBook(id) {
-      if (!confirm('هل أنت متأكد من حذف هذا الكتاب من سجلك؟')) return;
-      appState.books = appState.books.filter(b => b.id !== id);
-      saveState();
-      showToast('تم حذف الكتاب', '🗑️');
-    }
-
-    function viewBookDetails(id) {
-      const book = appState.books.find(b => b.id === id);
-      if (!book) return;
-
-      document.getElementById('detail-category').textContent = book.category;
-      document.getElementById('detail-title').textContent = book.title;
-      document.getElementById('detail-author').textContent = `تأليف: ${book.author}`;
-      document.getElementById('detail-pages').textContent = `📄 عدد الصفحات: ${book.totalPages} صفحة`;
-      document.getElementById('detail-rating').textContent = '⭐'.repeat(book.rating || 5);
-      document.getElementById('detail-date').textContent = `📅 التاريخ: ${book.updatedAt}`;
-      document.getElementById('detail-summary').textContent = book.summary || 'لم يتم إضافة ملخص لهذا الكتاب بعد. يمكنك الضغط على تعديل لإضافة فوائدك.';
-
-      const quoteBox = document.getElementById('detail-quote-box');
-      if (book.quote) {
-        quoteBox.classList.remove('hidden');
-        document.getElementById('detail-quote').textContent = `«${book.quote}»`;
-      } else {
-        quoteBox.classList.add('hidden');
-      }
-
-      openModal('view-book-modal');
-    }
-
-    function renderCurrentBooks() {
-      const list = document.getElementById('current-books-list');
-      const readingBooks = appState.books.filter(b => b.status === 'reading');
-
-      if (readingBooks.length === 0) {
-        list.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-dashed border-slate-300">
-            <div class="text-4xl mb-3">📖</div>
-            <h3 class="font-bold text-navy-900 text-lg">لا يوجد كتاب قيد القراءة حالياً</h3>
-            <p class="text-sm text-slate-500 mt-1 mb-4">ابدأ بإضافة الكتاب الذي تقرأه الآن لتتابع صفحاتك يوماً بيوم.</p>
-            <button onclick="openAddBookModal('reading')" class="bg-turquoise-600 hover:bg-turquoise-500 text-white font-bold px-5 py-2.5 rounded-xl transition">+ تسجيل كتاب جديد</button>
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = readingBooks.map(book => {
-        const percent = Math.min(100, Math.round(((book.currentPage || 0) / book.totalPages) * 100));
-        return `
-          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-xs bg-turquoise-100 text-turquoise-700 px-2.5 py-0.5 rounded-full font-bold">${book.category}</span>
-                  <h3 class="text-lg font-bold text-navy-900 mt-1.5">${book.title}</h3>
-                  <p class="text-xs text-slate-500">المؤلف: ${book.author}</p>
-                </div>
-                <div class="flex items-center gap-1">
-                  <button onclick="openEditBookModal('${book.id}')" title="تعديل" class="p-2 text-slate-400 hover:text-navy-900 rounded-lg hover:bg-slate-100">✏️</button>
-                  <button onclick="deleteBook('${book.id}')" title="حذف" class="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50">🗑️</button>
-                </div>
-              </div>
-
-              ${book.summary ? `<p class="text-xs text-slate-600 mt-3 bg-slate-50 p-3 rounded-xl line-clamp-2">${book.summary}</p>` : ''}
-            </div>
-
-            <!-- Page Tracker -->
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70 space-y-3">
-              <div class="flex justify-between items-center text-xs font-bold">
-                <span class="text-navy-900">توقفت عند صفحة: <span class="text-turquoise-600 text-sm">${book.currentPage}</span> من ${book.totalPages}</span>
-                <span class="text-navy-800">${percent}%</span>
-              </div>
-              <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                <div class="bg-turquoise-600 h-2.5 rounded-full transition-all duration-300" style="width: ${percent}%"></div>
-              </div>
-
-              <div class="flex items-center gap-2 pt-1">
-                <input type="number" id="page-input-${book.id}" value="${book.currentPage}" min="0" max="${book.totalPages}" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-center outline-none focus:border-turquoise-500" />
-                <button onclick="updateProgress('${book.id}', document.getElementById('page-input-${book.id}').value)" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">تحديث الصفحة</button>
-                <button onclick="updateProgress('${book.id}', ${book.currentPage + 5})" class="bg-turquoise-100 hover:bg-turquoise-200 text-turquoise-800 text-xs font-bold px-2.5 py-2 rounded-lg transition">+5 ص</button>
-                <button onclick="updateProgress('${book.id}', ${book.totalPages})" class="mr-auto bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition" title="إتمام الكتاب">✓ أتممته</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderLibrary() {
-      const list = document.getElementById('completed-books-list');
-      const query = (document.getElementById('library-search').value || '').toLowerCase();
-      const category = document.getElementById('library-filter-category').value;
-
-      const completed = appState.books.filter(b => {
-        if (b.status !== 'completed') return false;
-        const matchCat = category === 'all' || b.category === category;
-        const matchText = b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query) || (b.summary && b.summary.toLowerCase().includes(query));
-        return matchCat && matchText;
-      });
-
-      if (completed.length === 0) {
-        list.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-dashed border-slate-300">
-            <div class="text-4xl mb-3">📚</div>
-            <h3 class="font-bold text-navy-900 text-lg">لا توجد كتب منجزة مطابقة</h3>
-            <p class="text-sm text-slate-500 mt-1">عند إتمام أي كتاب ستجده محفوظاً هنا مع ملخصك ليكون مرجعاً دائماً لك.</p>
-          </div>
-        `;
-        return;
-      }
-
-      list.innerHTML = completed.map(book => `
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-bold">${book.category}</span>
-              <span class="text-xs">${'⭐'.repeat(book.rating || 5)}</span>
-            </div>
-            <h3 class="text-base font-bold text-navy-900">${book.title}</h3>
-            <p class="text-xs text-slate-500 mb-3">${book.author} • ${book.totalPages} صفحة</p>
-            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl line-clamp-3 leading-relaxed border border-slate-100">
-              ${book.summary || 'لا يوجد ملخص مسجل بعد.'}
-            </p>
-          </div>
-
-          <div class="flex items-center justify-between pt-4 mt-4 border-t border-slate-100">
-            <button onclick="viewBookDetails('${book.id}')" class="text-xs font-bold text-turquoise-600 hover:text-turquoise-700 flex items-center gap-1">
-              <span>👁️</span> عرض المرجع والملخص
-            </button>
-            <div class="flex items-center gap-1">
-              <button onclick="openEditBookModal('${book.id}')" class="p-1.5 text-slate-400 hover:text-navy-900 rounded">✏️</button>
-              <button onclick="deleteBook('${book.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded">🗑️</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // ==================== REMINDER & TIMER ====================
-    let timerInterval = null;
-    let remainingSeconds = 30 * 60;
-    let isTimerRunning = false;
-
-    function saveReminderSettings(e) {
-      e.preventDefault();
-      appState.reminder.enabled = document.getElementById('reminder-enabled').checked;
-      appState.reminder.time = document.getElementById('reminder-time').value;
-      appState.reminder.duration = parseInt(document.getElementById('reminder-duration').value) || 30;
-      appState.reminder.lastNotifiedDate = null;
-
-      syncTimerWithSettings();
-      saveState();
-      showToast('تم حفظ إعدادات وقت التذكير ومدة القراءة!');
-    }
-
-    function syncTimerWithSettings() {
-      const mins = parseInt(document.getElementById('reminder-duration').value) || appState.reminder.duration || 30;
-      pauseTimer();
-      remainingSeconds = mins * 60;
-      updateTimerDisplay();
-      document.getElementById('timer-target-label').textContent = `الهدف: ${mins} دقيقة`;
-    }
-
-    function updateTimerDisplay() {
-      const m = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
-      const s = (remainingSeconds % 60).toString().padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
-      document.getElementById('nav-timer-badge').textContent = isTimerRunning ? `${m}:${s}` : 'جلسة القراءة';
-    }
-
-    function startTimer() {
-      if (isTimerRunning) return;
-      isTimerRunning = true;
-      document.getElementById('btn-timer-start').classList.add('hidden');
-      document.getElementById('btn-timer-pause').classList.remove('hidden');
-      document.getElementById('timer-subtext').textContent = 'جلسة القراءة جارية الآن... استمتع بوقتك 📖';
-
-      timerInterval = setInterval(() => {
-        if (remainingSeconds > 0) {
-          remainingSeconds--;
-          updateTimerDisplay();
-        } else {
-          pauseTimer();
-          playGentleChime();
-          updateStreak();
-          saveState();
-          document.getElementById('timer-subtext').textContent = '🎉 أحسنت! أتممت مدة القراءة المحددة لليوم!';
-          showToast('🎉 رائع! أتممت وردك اليومي للقراءة بنجاح!');
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      isTimerRunning = false;
-      clearInterval(timerInterval);
-      document.getElementById('btn-timer-start').classList.remove('hidden');
-      document.getElementById('btn-timer-pause').classList.add('hidden');
-      updateTimerDisplay();
-    }
-
-    function resetTimer() {
-      pauseTimer();
-      const mins = appState.reminder.duration || 30;
-      remainingSeconds = mins * 60;
-      updateTimerDisplay();
-      document.getElementById('timer-subtext').textContent = 'اضغط «بدء القراءة» لبدء احتساب جلستك اليومية';
-    }
-
-    function requestNotificationPermission() {
-      if (!('Notification' in window)) {
-        showToast('متصفحك لا يدعم الإشعارات المنبثقة، سيعمل التنبيه داخل الصفحة.', 'ℹ️');
-        return;
-      }
-      Notification.requestPermission().then(perm => {
-        if (perm === 'granted') {
-          showToast('تم تفعيل إشعارات المتصفح بنجاح!', '🔔');
-        } else {
-          showToast('لم يتم منح إذن الإشعارات، سيعمل التنبيه الصوتي داخل التطبيق.', 'ℹ️');
-        }
-      });
-    }
-
-    function playGentleChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
-        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.3); // E5
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 1.2);
-      } catch (e) {}
-    }
-
-    // Check daily reminder every 20 seconds
-    setInterval(() => {
-      if (!appState.reminder.enabled) return;
-      const now = new Date();
-      const currentHHMM = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-      const todayStr = now.toDateString();
-
-      if (currentHHMM === appState.reminder.time && appState.reminder.lastNotifiedDate !== todayStr) {
-        appState.reminder.lastNotifiedDate = todayStr;
-        saveState();
-        document.getElementById('reminder-banner').classList.remove('hidden');
-        playGentleChime();
-        if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('🔔 رفيق القراءة - موعد وردك اليومي', {
-            body: `حان الآن موعد قراءتك اليومية (${appState.reminder.duration} دقيقة).`
-          });
-        }
-      }
-    }, 20000);
-
-    function dismissBanner() {
-      document.getElementById('reminder-banner').classList.add('hidden');
-    }
-
-    function renderReminderSettings() {
-      const r = appState.reminder;
-      document.getElementById('reminder-enabled').checked = r.enabled;
-      document.getElementById('reminder-time').value = r.time;
-      document.getElementById('reminder-duration').value = r.duration;
-      document.getElementById('reminder-status-summary').textContent = r.enabled
-        ? `موعدك اليومي مضبوط على الساعة ${r.time} لمدة ${r.duration} دقيقة.`
-        : 'التذكير اليومي متوقف حالياً. يمكنك تفعيله من الزر أعلاه.';
-    }
-
-    // ==================== TIPS & BACKUP ====================
-    function showRandomTip() {
-      const box = document.getElementById('random-tip-box');
-      const text = document.getElementById('random-tip-text');
-      const tip = readingTips[Math.floor(Math.random() * readingTips.length)];
-      text.textContent = tip;
-      box.classList.remove('hidden');
-    }
-
-    function exportData() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `سجل-القراءة-${appState.profile.name || 'القارئ'}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تحميل نسخة احتياطية من سجلك القرائي!');
-    }
-
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (imported && imported.books) {
-            appState = imported;
-            saveState();
-            showToast('تم استيراد بياناتك وكتبك بنجاح!');
-          } else {
-            showToast('ملف غير صالح', '⚠️');
-          }
-        } catch (err) {
-          showToast('حدث خطأ أثناء قراءة الملف', '⚠️');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // ==================== INITIALIZE ====================
-    function renderAll() {
-      renderDashboard();
-      renderCurrentBooks();
-      renderLibrary();
-      renderReminderSettings();
-    }
-
-    loadState();
-    remainingSeconds = (appState.reminder.duration || 30) * 60;
-    updateTimerDisplay();
-    renderAll();
-  </script>
-</body>
-</html>
+    save();close(formID==='settings-form'?'settings-dialog':'onboarding');announce(formID==='settings-form'?'تم حفظ الإعدادات':'أهلًا في رفيق القراءة');
+  });
+}
+$('export').addEventListener('click',()=>{
+  const a=make('a');
+  const data=corrupted?oldRaw:JSON.stringify(state,null,2);
+  const url=URL.createObjectURL(new Blob([data??''],{type:'application/json'}));
+  a.href=url;a.download='سجل-رفيق-القراءة-'+dateKey()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
+$('import-btn').addEventListener('click',()=>$('import').click());
+$('welcome-import').addEventListener('click',()=>$('welcome-file').click());
+for(const id of ['import','welcome-file'])$(id).addEventListener('change',async e=>{
+  const file=e.target.files?.[0];e.target.value='';if(!file)return;
+  if(file.size>16000000){toast('الملف أكبر من الحد المدعوم.');return;}
+  try{
+    const x=JSON.parse(await file.text());
+    if(!plain(x)||!Array.isArray(x.books)||!plain(x.profile)||x.books.some(b=>!plain(b)||typeof b.title!=='string'))throw Error();
+    if((oldRaw||state.profile.name||state.books.length||state.sessions.length)&&!confirm('استرجاع النسخة يستبدل السجل الحالي. متأكد؟'))return;
+    const loaded=normalize(x);
+    localStorage.setItem(KEY,JSON.stringify(loaded));
+    state=loaded;oldRaw=null;corrupted=false;storageError=false;render();
+    close('settings-dialog');close('onboarding');
+    if(!state.profile.name)open('onboarding');else{switchView('today');toast('استُرجع سجل القراءة');}
+  }catch(err){toast('ما قدرنا نسترجع الملف. تأكّد أنه نسخة احتياطية صالحة من رفيق القراءة وأن الحفظ متاح.');}
+});
+function remind(){
+  if(!state.reminder.enabled || !state.profile.name)return;
+  const d=new Date(), t=[d.getHours(),d.getMinutes()].map(v=>String(v).padStart(2,'0')).join(':');
+  if(t!==state.reminder.time||[dateKey(),d.toDateString()].includes(state.reminder.lastNotifiedDate))return;
+  state.reminder.lastNotifiedDate=dateKey();save();$('reminder-banner').hidden=false;
+}
+$('dismiss-reminder').addEventListener('click',()=>$('reminder-banner').hidden=true);
+$('settings-btn').addEventListener('click',settings);
+$('about').addEventListener('click',()=>open('about-dialog'));
+$('start').addEventListener('click',()=>session('live'));
+$('manual').addEventListener('click',()=>session('manual'));
+$('add-book').addEventListener('click',()=>bookEditor(null,filter));
+$('search').addEventListener('input',renderLibrary);
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;renderLibrary();}));
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.nav)));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.jump)));
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();switchView('today');});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#main')switchView(location.hash.slice(1),false);});
+if(location.origin==='https://ali7nox-cmd.github.io' && /^\/rafeeq-alqiraa(?:\/|$)/.test(location.pathname)){
+  const image=$('visit-badge'); image.src=image.dataset.counterSrc; image.parentElement.hidden=false;
+}
+render();
+switchView(location.hash.slice(1),false);
+if(!state.profile.name&&!corrupted)open('onboarding');
+setInterval(remind,15000);
+
+</script>
+</body></html>
