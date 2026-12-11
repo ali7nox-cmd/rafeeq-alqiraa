@@ -99,6 +99,7 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 @media(max-height:680px){.rf-clock-dial{width:175px}#timer-pane .clock{font-size:2.8rem}}
 
 </style>
+<style>#offline-ready{display:inline-flex;align-items:center;min-height:29px;padding:2px 9px;border-radius:20px;background:var(--mint);color:var(--dark);font-weight:800}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true"><defs>
@@ -166,7 +167,7 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 </section>
 
 </main>
-<footer class="shell"><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
+<footer class="shell"><span id="offline-ready" hidden>✓ جاهز للاستخدام بدون إنترنت</span><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
 <div id="toast" aria-live="polite" role="status" hidden></div>
 
 <dialog id="onboarding" aria-labelledby="welcome-title"><div class="dialog-body">
@@ -633,6 +634,23 @@ render();
 switchView(location.hash.slice(1),false);
 if(!state.profile.name&&!corrupted)open('onboarding');
 setInterval(remind,15000);
+if('serviceWorker' in navigator && /^\/rafeeq-alqiraa\/(?:index\.html)?$/.test(location.pathname)){
+  const readyBadge=$('offline-ready');
+  function checkOfflineCache(){
+    const active=navigator.serviceWorker.controller;
+    if(!active || !('MessageChannel' in window))return;
+    const channel=new MessageChannel();
+    const timeout=setTimeout(()=>channel.port1.close(),2000);
+    channel.port1.onmessage=event=>{
+      clearTimeout(timeout);channel.port1.close();
+      readyBadge.hidden=event.data?.cached!==true;
+    };
+    active.postMessage('rafeeq-check-offline',[channel.port2]);
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',checkOfflineCache);
+  window.addEventListener('online',checkOfflineCache);
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(checkOfflineCache).catch(()=>{});
+}
 
 </script>
 </body></html>
