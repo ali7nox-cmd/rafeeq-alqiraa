@@ -1,13 +1,14 @@
 'use strict';
 const CACHE_PREFIX = 'rafeeq-alqiraa-offline-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const ROOT = new URL('./', self.location.href);
 const KEY = new URL('index.html', ROOT).href;
+const ASSETS = new Set(['manifest.webmanifest','app-icon-192.png','app-icon-512.png'].map(name=>new URL(name,ROOT).href));
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.add(new Request(KEY, { cache: 'reload' }));
+    await cache.addAll([KEY,...ASSETS].map(url=>new Request(url,{cache:'reload'})));
     await self.skipWaiting();
   })());
 });
@@ -31,7 +32,12 @@ self.addEventListener('message', event => {
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || request.mode !== 'navigate') return;
+  if (request.method !== 'GET') return;
+  if (ASSETS.has(request.url)) {
+    event.respondWith(caches.open(CACHE_NAME).then(async cache => (await cache.match(request)) || fetch(request)));
+    return;
+  }
+  if (request.mode !== 'navigate') return;
   const url = new URL(request.url);
   if (url.origin !== ROOT.origin || (url.pathname !== ROOT.pathname && url.pathname !== ROOT.pathname + 'index.html')) return;
   event.respondWith((async () => {

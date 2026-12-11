@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./app-icon-192.png">
+<link rel="apple-touch-icon" href="./app-icon-192.png">
 <meta name="theme-color" content="#f4f6f1">
 <meta name="description" content="رفيق القراءة، مبادرة مجتمعية وعائلية تساعد الناشئة على القراءة وتدوين كتبهم والاستعداد لمحافل القراءة.">
 <title>رفيق القراءة | اقرأ، وتقدّم، وشارك</title>
@@ -100,6 +103,7 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 
 </style>
 <style>#offline-ready{display:inline-flex;align-items:center;min-height:29px;padding:2px 9px;border-radius:20px;background:var(--mint);color:var(--dark);font-weight:800}</style>
+<style>#app-install{color:var(--dark);background:var(--accent);border-color:#b8d573}#app-install-help ol{padding-inline-start:21px;margin:10px 0 5px}#app-install-help li{margin:5px 0}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true"><defs>
@@ -167,7 +171,14 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 </section>
 
 </main>
-<footer class="shell"><span id="offline-ready" hidden>✓ جاهز للاستخدام بدون إنترنت</span><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
+<footer class="shell"><button type="button" id="app-install" class="btn" hidden>ثبّت رفيق القراءة</button><span id="offline-ready" hidden>✓ جاهز للاستخدام بدون إنترنت</span><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
+<dialog id="app-install-help" aria-labelledby="app-install-title"><div class="dialog-body">
+<div class="dialog-title row"><h2 id="app-install-title">ثبّت رفيق القراءة</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
+<p class="muted">يظهر رفيق القراءة على شاشة جوالك ويُفتح من أيقونته.</p>
+<ol><li><strong>أندرويد:</strong> افتحه في Chrome. من القائمة ⋮ اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li><li><strong>آيفون:</strong> افتحه في Safari. من المشاركة اختر «إضافة إلى الشاشة الرئيسية».</li></ol>
+<p class="privacy">افتحه بالنت أول مرة. سجلك محفوظ على جهازك؛ إذا انتقلت لمتصفح أو جهاز آخر، خذ نسخة احتياطية من الإعدادات.</p>
+<button class="btn full form-actions" type="button" data-close>تم</button>
+</div></dialog>
 <div id="toast" aria-live="polite" role="status" hidden></div>
 
 <dialog id="onboarding" aria-labelledby="welcome-title"><div class="dialog-body">
@@ -634,6 +645,26 @@ render();
 switchView(location.hash.slice(1),false);
 if(!state.profile.name&&!corrupted)open('onboarding');
 setInterval(remind,15000);
+const installBtn=$('app-install');
+const appMode=window.matchMedia('(display-mode: standalone)');
+let appInstallPrompt=null;
+function updateInstallButton(){
+  installBtn.hidden=appMode.matches||navigator.standalone===true||!/^\/rafeeq-alqiraa\/(?:index\.html)?$/.test(location.pathname);
+}
+updateInstallButton();
+appMode.addEventListener?.('change',updateInstallButton);
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();appInstallPrompt=event;
+});
+window.addEventListener('appinstalled',()=>{
+  appInstallPrompt=null;installBtn.hidden=true;announce('تم تثبيت رفيق القراءة');
+});
+installBtn.addEventListener('click',async()=>{
+  const prompt=appInstallPrompt;
+  if(!prompt){open('app-install-help');return;}
+  appInstallPrompt=null;
+  try{await prompt.prompt();}catch(_){open('app-install-help');}
+});
 if('serviceWorker' in navigator && /^\/rafeeq-alqiraa\/(?:index\.html)?$/.test(location.pathname)){
   const readyBadge=$('offline-ready');
   function checkOfflineCache(){
