@@ -56,6 +56,34 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 @media(min-width:600px){.hero{padding:25px}.panel{padding:18px}.today-grid,.progress-grid,.event-grid,.book-list{grid-template-columns:repeat(2,minmax(0,1fr))}.book-list>.empty{grid-column:1/-1}}
 @media(min-width:760px){.top{height:77px}.nav{position:static;border:0;background:transparent;display:flex;padding:0;gap:6px}.nav button{flex-direction:row;padding:5px 12px;gap:6px;font-size:.87rem;min-height:45px} main.shell{padding-top:29px}.hero{padding:26px 28px} footer.shell{padding-bottom:14px}#toast{bottom:20px}}
 @media(max-width:350px){.shell{width:calc(100% - 24px)}.btn{padding-inline:10px}.panel{padding:13px}.field-row{grid-template-columns:1fr}}
+
+/* Focused reading dashboard */
+:root{--paper:#f3f6ee;--ink:#123029;--green:#16614f;--dark:#103d32;--accent:#e0f5a5}
+.top{height:60px}.nav button{font-size:.78rem}
+#page-today .hero{border-radius:23px;min-height:0;background:linear-gradient(135deg,#123e33,#195a47);padding:clamp(17px,3vw,31px);gap:13px;margin-bottom:14px}
+#page-today .hero h1{font-size:clamp(1.78rem,5vw,2.85rem)}
+#page-today .hero::before{width:240px;height:240px;top:-98px;left:-54px;box-shadow:0 0 0 24px #e0f5a515,0 0 0 47px #e0f5a50b}
+.rf-main-action{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#page-today .hero .btn{min-height:54px;font-size:1.04rem;padding-inline:17px}
+.rf-hero-chip{padding:4px 9px;color:#e8f6ed;font-size:.84rem;border:1px solid #cde6d457;border-radius:20px}
+.rf-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.rf-shortcut{padding:12px 10px;background:#fff;color:#103d32;min-height:98px;border:1px solid #d9e3dc;border-radius:17px;display:grid;justify-items:start;align-content:start;gap:3px;text-align:start;box-shadow:0 3px 10px #143b2b09}
+.rf-shortcut:hover{border-color:#2e7862}.rf-shortcut strong{font-size:1.04rem}.rf-shortcut small{font-size:.82rem;color:#405950;line-height:1.5}
+.rf-sign{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#e4f1e5;color:#185945}.rf-shortcut:nth-child(2) .rf-sign{background:#fbefd5;color:#674b16}
+.rf-wirdhead{border-radius:20px;padding:20px 17px;background:#e5f1e4;border:1px solid #d6e2d8;margin:0 0 13px}
+.rf-wirdhead .btn{margin-block-start:12px}.rf-wirdhead h1{margin-block-start:4px}
+.rf-wirdcards{display:grid;gap:12px}.rf-wirdcards p{margin:4px 0 11px}
+#session-dua-list{grid-template-columns:1fr} #session-dua-list .rf-verse{border-bottom:1px solid var(--line);padding:5px 0;margin:0;font-size:1rem}
+.rf-wirdcards .rf-verse{margin:12px 0;color:#103b30;font-family:Cairo,Tahoma,sans-serif;font-size:clamp(1.3rem,4.6vw,1.77rem);font-weight:800;line-height:1.9}
+.rf-source{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem;text-underline-offset:4px}
+#timer-pane{padding:11px 12px 14px;text-align:center;background:radial-gradient(ellipse at top left,#24624c,#10392f 68%);color:#fff;border-radius:22px;display:grid;gap:5px;justify-items:center}
+#timer-pane .clock{font-family:system-ui,sans-serif;line-height:1.04;font-size:clamp(3.45rem,15vw,6rem);color:#fff;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+.rf-clock-label{color:#daf0d2;font-size:.82rem;font-weight:850}#timer-toggle{width:100%;min-height:51px;margin-block-start:5px;background:var(--accent);font-size:1rem}
+#session-dialog .dialog-body{padding:14px} #session-dialog .form-actions .btn{flex:1}
+#session-dialog .rf-minutes{min-width:0}
+@media (max-width:400px){main.shell{padding-top:13px}.shell{width:calc(100% - 26px)}.top{gap:8px}.rf-hero-chip{display:none}}
+@media (min-width:680px){.rf-shortcuts{gap:12px}.rf-shortcut{padding:13px 17px;grid-template-columns:36px 1fr;gap:2px 10px;min-height:75px;align-content:center}.rf-sign{grid-row:span 2}.rf-wirdcards{grid-template-columns:repeat(2,minmax(0,1fr))}#session-dialog .dialog-body{padding:19px}}
+
 </style>
 </head>
 <body>
@@ -66,7 +94,7 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 <symbol id="i-award" viewBox="0 0 24 24"><path d="M8 3h8v5a4 4 0 0 1-8 0V3zM8 5H4v2c0 3 2 4 5 4m7-6h4v2c0 3-2 4-5 4m-3 1v5m-4 3h8l-1-3h-6z"/></symbol>
 <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
-</defs></svg>
+<symbol id="i-time" viewBox="0 0 24 24"><path d="M9 2h6m-3 3v2m7-1 1.5 1.5M12 10v4l2 1.5"/><circle cx="12" cy="14" r="7.5"/></symbol><symbol id="i-dua" viewBox="0 0 24 24"><path d="M12 20c-1-2-4-3-6-4-2-1-3-3-3-6 0-2 2-2 3-1l3 4V6a1.5 1.5 0 0 1 3 0v14Zm0 0c1-2 4-3 6-4 2-1 3-3 3-6 0-2-2-2-3-1l-3 4V6a1.5 1.5 0 0 0-3 0"/></symbol></defs></svg>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header><div class="shell top">
 <a class="brand" href="#today" aria-label="رفيق القراءة، اليوم"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span> رفيق القراءة</a>
@@ -81,8 +109,12 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 <main class="shell" id="main" tabindex="-1">
 <div id="storage-note" role="status" hidden></div><div class="panel" id="reminder-banner" hidden><strong>حان وقت وردك اليومي.</strong> <button class="btn link" id="dismiss-reminder">تم</button></div>
 <section id="page-today" aria-labelledby="hello">
-<div class="hero"><div><p class="kicker">خطوتك اليوم</p><h1 id="hello" tabindex="-1">أهلًا يا قارئ!</h1><p class="sub">صفحات قليلة اليوم تصنع فرقًا. اختر كتابك وخذ وقتك.</p></div>
-<button class="btn" id="start"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>ابدأ القراءة</button></div>
+<div class="hero"><div><p class="kicker">صفحة اليوم، خطوة للأمام</p><h1 id="hello" tabindex="-1">أهلًا يا قارئ!</h1><p class="sub">افتح كتابك، وشغّل المؤقّت، واقرأ على مهلك.</p></div>
+<div class="rf-main-action"><button class="btn" id="start"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>ابدأ القراءة</button><span class="rf-hero-chip">يبدأ المؤقّت بضغطة</span></div></div>
+<div class="rf-shortcuts" aria-label="القرآن والأدعية">
+<button type="button" class="rf-shortcut" data-jump="quran"><span class="rf-sign"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><strong>القرآن الكريم</strong><small>وردك وآخر موضع قرأته</small></button>
+<button type="button" class="rf-shortcut" data-jump="dua"><span class="rf-sign"><svg class="icon" aria-hidden="true"><use href="#i-dua"/></svg></span><strong>الأدعية</strong><small>أدعية قصيرة من القرآن</small></button>
+</div>
 <div class="today-grid">
 <article class="panel"><div class="row"><h2>قراءة اليوم</h2><span class="goal-label" id="today-minutes">٠ / ١٠ دقائق</span></div><div class="bar" id="today-bar" role="progressbar" aria-label="هدف دقائق القراءة اليوم"><span></span></div><p class="small muted" id="today-hint">هدفك اليومي يبدأ بدقائق بسيطة.</p><div class="actions goal-actions"><button class="btn link" id="manual">سجّل جلسة سابقة</button></div></article>
 <article class="panel"><div class="continue"><span class="bookmark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><h2>تابع من حيث توقفت</h2><div id="todaybook"></div></div></div></article>
@@ -111,6 +143,18 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 <article class="panel"><h2>كيف أستعد؟</h2><ol class="checklist"><li>اختر كتابًا وتأكد أنه يناسب شروط المحفل.</li><li>اكتب فكرتين ومثالًا في تفاصيل الكتاب.</li><li>قدّم ملخصك بصوتك في دقيقة واطلب ملاحظة.</li></ol><button class="btn link" data-jump="library">افتح مكتبتي</button></article>
 </div>
 </section>
+<section id="page-quran" aria-labelledby="quran-title" hidden>
+<div class="rf-wirdhead"><p class="kicker">وردك اليومي</p><h1 id="quran-title" tabindex="-1">القرآن الكريم</h1><p class="sub">اقرأ من مصحفك أو افتح المصحف الإلكتروني. سجّل موضعك لتكمل منه لاحقًا.</p><button type="button" class="btn alt" data-jump="today">رجوع إلى اليوم</button></div>
+<div class="rf-wirdcards">
+<article class="panel"><h2>اقرأ وردك</h2><p class="muted" id="quran-last">ما سجّلت موضعًا بعد.</p><div class="actions"><button type="button" class="btn" data-kind="quran"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>ابدأ المؤقّت</button><a class="btn alt" href="https://quran.com/ar/page/1" target="_blank" rel="noopener noreferrer">افتح المصحف الإلكتروني</a></div></article>
+<article class="panel"><h2>خطوة صغيرة تكفي</h2><p class="muted">اختر مقدارًا يسهل عليك تكراره. عند الحفظ، تقدر تكتب اسم السورة والآية أو رقم الصفحة.</p></article>
+</div>
+</section>
+<section id="page-dua" aria-labelledby="dua-title" hidden>
+<div class="rf-wirdhead"><p class="kicker">اقرأ على مهلك</p><h1 id="dua-title" tabindex="-1">الأدعية</h1><p class="sub">أدعية قصيرة من القرآن الكريم، مع رابط للآية. اختر دعاء واقرأه بتأنٍ.</p><button type="button" class="btn alt" data-jump="today">رجوع إلى اليوم</button></div>
+<div class="rf-wirdcards"><article class="panel"><h2>طلب العلم</h2><p class="rf-verse">﴿رَبِّ زِدْنِي عِلْمًا﴾</p><a class="rf-source" href="https://quran.ksu.edu.sa/tafseer/katheer/sura20-aya114.html" target="_blank" rel="noopener noreferrer">سورة طه، ١١٤</a></article><article class="panel"><h2>خير الدنيا والآخرة</h2><p class="rf-verse">﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾</p><a class="rf-source" href="https://quran.ksu.edu.sa/tafseer/katheer/sura2-aya201.html" target="_blank" rel="noopener noreferrer">سورة البقرة، ٢٠١</a></article><article class="panel"><h2>الثبات على الصلاة</h2><p class="rf-verse">﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ﴾</p><a class="rf-source" href="https://quran.ksu.edu.sa/tafseer/katheer/sura14-aya40.html" target="_blank" rel="noopener noreferrer">سورة إبراهيم، ٤٠</a></article></div>
+<div class="actions goal-actions"><button type="button" class="btn link" data-kind="dua"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>سجّل وقت القراءة</button></div>
+</section>
 </main>
 <footer class="shell"><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
 <div id="toast" aria-live="polite" role="status" hidden></div>
@@ -138,9 +182,12 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 <dialog id="session-dialog" aria-labelledby="session-heading"><div class="dialog-body">
 <div class="dialog-title row"><h2 id="session-heading">جلسة القراءة</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
 <form id="session-form"><div class="fields">
-<label>وش بتقرأ؟ <select name="book"></select></label>
-<div id="timer-pane"><div class="clock" id="clock" dir="ltr">00:00</div><p class="small muted">شغّل المؤقت أثناء القراءة، أو اكتب الدقائق يدويًا بعد ما تخلص.</p><button type="button" class="btn link" id="timer-toggle">ابدأ المؤقت</button></div>
-<div class="field-row"><label id="session-date-field" hidden>تاريخ الجلسة <input name="date" type="date"></label><label>كم دقيقة قرأت؟ <input name="minutes" type="number" min="1" max="1440" required inputmode="numeric"></label><label id="session-page-field">آخر صفحة وصلت لها <input name="page" type="number" min="0" max="100000" inputmode="numeric"></label></div>
+<div id="timer-pane"><span class="rf-clock-label">وقت القراءة · دقائق وثوانٍ</span><div class="clock" id="clock" role="timer" aria-live="off" dir="ltr">00:00</div><button type="button" class="btn link" id="timer-toggle">ابدأ المؤقّت</button></div>
+<a id="session-mushaf" class="btn alt" href="https://quran.com/ar/page/1" target="_blank" rel="noopener noreferrer" hidden>افتح المصحف في تبويب جديد</a>
+<details id="session-duas" hidden><summary>اقرأ الأدعية مع المؤقّت</summary><div class="rf-wirdcards" id="session-dua-list"></div></details>
+<label id="session-book-label">وش بتقرأ؟ <select name="book"></select></label>
+<label id="session-marker-label" hidden>أين توقّفت؟ <input name="marker" maxlength="100" autocomplete="off" placeholder="مثال: البقرة، الآية ٢٥"></label>
+<div class="field-row"><label id="session-date-field" hidden>تاريخ الجلسة <input name="date" type="date"></label><label class="rf-minutes">وقت القراءة بالدقائق <input name="minutes" type="number" min="1" max="1440" required inputmode="numeric"></label><label id="session-page-field">آخر صفحة وصلت لها <input name="page" type="number" min="0" max="100000" inputmode="numeric"></label></div>
 </div><div class="actions form-actions"><button class="btn" id="save-session">احفظ الجلسة</button><button class="btn alt" type="button" data-close>إلغاء</button></div></form></div></dialog>
 <dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-body">
 <div class="dialog-title row"><h2 id="settings-title">ملفي والإعدادات</h2><button class="close" type="button" data-close aria-label="إغلاق">×</button></div>
@@ -206,7 +253,7 @@ function normalize(data){
   });
   const sessions=(Array.isArray(src.sessions)?src.sessions:[]).filter(plain).map(s=>({
     id:text(s.id,200)||uid(),date:validDate(s.date),minutes:whole(s.minutes,0,0,1440),bookId:text(s.bookId,200),
-    bookTitle:text(s.bookTitle,180),page:s.page==null?null:whole(s.page)
+    bookTitle:text(s.bookTitle,180),page:s.page==null?null:whole(s.page),kind:['quran','dua'].includes(s.kind)?s.kind:'book',marker:text(s.marker,100)
   })).filter(s=>s.date&&s.minutes);
   return {...src,profile:{...p,name:stored(p.name),dailyMinutes:whole(p.dailyMinutes,10,1,180),weeklySessions:whole(p.weeklySessions,3,1,30)},
     books,sessions,reminder:{...r,enabled:r.enabled===true,time:/^\d{2}:\d{2}$/.test(r.time||'')?r.time:'20:00'}};
@@ -225,7 +272,7 @@ let filter='reading';
 let view='today';
 let toastID=0;
 let sessionBookMap=[];
-let runningAt=null, elapsed=0, timerTicker=null, mode='live', discardOK=false;
+let runningAt=null, elapsed=0, timerTicker=null, mode='live', readingKind='book', discardOK=false;
 const sorts=(a,b)=>String(b.lastOpened||'').localeCompare(String(a.lastOpened||''));
 function notice(){
   const box=$('storage-note');
@@ -255,11 +302,11 @@ function btn(s, act, variant='alt'){
 function open(id){const el=$(id);if(!el.open)el.showModal();}
 function close(id){const el=$(id);if(el.open)el.close();}
 function switchView(next, focus=true){
-  if(!['today','library','progress','events'].includes(next))next='today';
+  if(!['today','library','progress','events','quran','dua'].includes(next))next='today';
   view=next;
   document.querySelectorAll('main > section').forEach(e=>e.hidden=e.id!=='page-'+view);
   document.querySelectorAll('[data-nav]').forEach(b=>{
-    if(b.dataset.nav===next)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    if(b.dataset.nav===next||(['quran','dua'].includes(next)&&b.dataset.nav==='today'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
   if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
   if(focus){
@@ -355,11 +402,14 @@ function renderProgress(){
   if(!latest.length){sessions.append(empty('ما سجّلت جلسات بعد','جلسة قصيرة تكفي عشان تبدأ تشوف تقدّمك.',btn('ابدأ القراءة',()=>session('live'),'link')));return;}
   latest.forEach(s=>{
     const e=make('article','panel row');const cl=make('div');
-    cl.append(make('h3','',s.bookTitle||'جلسة قراءة'),make('p','small muted',pretty(s.date)+(s.page!=null?' · صفحة '+n(s.page):'')));
+    cl.append(make('h3','',s.kind==='quran'?'القرآن الكريم':s.kind==='dua'?'الأدعية':s.bookTitle||'جلسة قراءة'),make('p','small muted',pretty(s.date)+(s.page!=null?' · صفحة '+n(s.page):'')+(s.marker?' · '+s.marker:'')));
     e.append(cl,make('span','chip',n(s.minutes)+' دقيقة'));sessions.append(e);
   });
 }
-function render(){notice();renderToday();renderLibrary();renderProgress();}
+function render(){notice();renderToday();renderLibrary();renderProgress();
+  const last=[...state.sessions].reverse().find(s=>s.kind==='quran'&&s.marker);
+  $('quran-last').textContent=last?'آخر موضع سجّلته: '+last.marker:'ما سجّلت موضعًا بعد.';
+}
 function bookFields(){
   const past=field('book-form','status').value==='completed';
   $('book-page-field').hidden=past;$('book-date-field').hidden=!past;
@@ -433,24 +483,30 @@ function details(id){
   box.append(actions);open('details-dialog');
 }
 function sessionFields(){
-  const b=state.books.find(x=>x.id===field('session-form','book').value);
+  const b=readingKind==='book'?state.books.find(x=>x.id===field('session-form','book').value):null;
   const p=field('session-form','page');
   $('session-page-field').hidden=!b||b.status!=='reading';p.disabled=!b||b.status!=='reading';
   p.max=String(b?.totalPages||100000);p.value='';p.placeholder=b?.currentPage?String(b.currentPage):'اختياري';
 }
-function session(which,id){
-  mode=which;resetTimer();discardOK=false;
+function session(which,id,kind='book',autostart=false){
+  mode=which;readingKind=kind;resetTimer();discardOK=false;
   const form=$('session-form');form.reset();
-  $('session-heading').textContent=mode==='live'?'جلسة القراءة':'سجّل جلسة سابقة';
+  $('session-heading').textContent=kind==='quran'?'ورد القرآن':kind==='dua'?'قراءة الأدعية':mode==='live'?'جلسة القراءة':'سجّل جلسة سابقة';
+  $('session-book-label').hidden=kind!=='book';
+  $('session-marker-label').hidden=kind!=='quran';
+  $('session-mushaf').hidden=kind!=='quran';
+  $('session-duas').hidden=kind!=='dua';$('session-duas').open=false;
+  if(kind==='dua'&&!$('session-dua-list').children.length){for(const verse of document.querySelectorAll('#page-dua .rf-verse')){$('session-dua-list').append(verse.cloneNode(true));}}
   $('timer-pane').hidden=mode!=='live';
   $('session-date-field').hidden=mode==='live';
   const date=field('session-form','date');date.disabled=mode==='live';date.max=dateKey();date.value=dateKey();date.required=mode!=='live';
-  const select=field('session-form','book');select.replaceChildren(make('option','','بدون ربط بكتاب'));select.firstElementChild.value='';
+  const select=field('session-form','book');select.disabled=kind!=='book';select.replaceChildren(make('option','','بدون ربط بكتاب'));select.firstElementChild.value='';
   sessionBookMap=state.books.filter(b=>mode!=='live'||b.status==='reading');
   sessionBookMap.forEach(b=>{const o=make('option','',b.title);o.value=b.id;select.append(o);});
   if(id&&sessionBookMap.some(b=>b.id===id))select.value=id;
   else if(mode==='live'&&sessionBookMap.length)select.value=[...sessionBookMap].sort(sorts)[0].id;
   sessionFields();open('session-dialog');
+  if(mode==='live'){$('timer-toggle').focus();if(autostart)startTimer();}
 }
 function seconds(){return elapsed+(runningAt==null?0:Math.max(0,Math.floor((Date.now()-runningAt)/1000)));}
 function tick(){
@@ -464,10 +520,11 @@ function pauseTimer(){
 function resetTimer(){
   clearInterval(timerTicker);timerTicker=null;runningAt=null;elapsed=0;tick();$('timer-toggle').textContent='ابدأ المؤقت';
 }
-$('timer-toggle').addEventListener('click',()=>{
-  if(runningAt!=null){pauseTimer();return;}
-  runningAt=Date.now();timerTicker=setInterval(tick,250);$('timer-toggle').textContent='أوقف المؤقت مؤقتًا';tick();
-});
+function startTimer(){
+  if(runningAt!==null)return;
+  runningAt=Date.now();timerTicker=setInterval(tick,250);$('timer-toggle').textContent='إيقاف مؤقت';tick();
+}
+$('timer-toggle').addEventListener('click',()=>runningAt!=null?pauseTimer():startTimer());
 field('session-form','book').addEventListener('change',sessionFields);
 $('save-session').addEventListener('click',()=>{if(runningAt!=null)pauseTimer();});
 $('session-form').addEventListener('submit',e=>{
@@ -475,18 +532,18 @@ $('session-form').addEventListener('submit',e=>{
   if(runningAt!=null)pauseTimer();
   const f=e.currentTarget;
   const v=k=>f.elements.namedItem(k).value;
-  const b=state.books.find(x=>x.id===v('book'));
+  const b=readingKind==='book'?state.books.find(x=>x.id===v('book')):null;
   const date=mode==='live'?dateKey():validDate(v('date'));
   const mins=whole(v('minutes'),0,0,1440);
   if(!date||date>dateKey()||!mins)return;
   const page=b?.status==='reading'&&v('page')!==''?whole(v('page'),0,0,b.totalPages||100000):null;
   if(page!=null)updateBookPage(b,page,date);else if(b)b.lastOpened=new Date().toISOString();
-  state.sessions.push({id:uid(),date,minutes:mins,bookId:b?.id||'',bookTitle:b?.title||'',page});
-  discardOK=true;resetTimer();save();close('session-dialog');switchView('today');
+  state.sessions.push({id:uid(),date,minutes:mins,bookId:b?.id||'',bookTitle:b?.title||'',page,kind:readingKind,marker:readingKind==='quran'?text(v('marker'),100):''});
+  discardOK=true;resetTimer();save();close('session-dialog');switchView(readingKind==='book'?'today':readingKind);
   announce('حُفظت جلسة القراءة');
 });
 function closeDialog(d){
-  if(d.id==='session-dialog'&&!discardOK&&(seconds()>0||field('session-form','minutes').value)){
+  if(d.id==='session-dialog'&&!discardOK&&(runningAt!==null||seconds()>0||field('session-form','minutes').value||field('session-form','marker').value)){
     if(!confirm('تغلق الجلسة بدون حفظ؟'))return;
     discardOK=true;resetTimer();
   }
@@ -550,7 +607,8 @@ function remind(){
 $('dismiss-reminder').addEventListener('click',()=>$('reminder-banner').hidden=true);
 $('settings-btn').addEventListener('click',settings);
 $('about').addEventListener('click',()=>open('about-dialog'));
-$('start').addEventListener('click',()=>session('live'));
+$('start').addEventListener('click',()=>session('live',null,'book',true));
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>session('live',null,b.dataset.kind,true)));
 $('manual').addEventListener('click',()=>session('manual'));
 $('add-book').addEventListener('click',()=>bookEditor(null,filter));
 $('search').addEventListener('input',renderLibrary);
