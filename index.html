@@ -104,6 +104,33 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 </style>
 <style>#offline-ready{display:inline-flex;align-items:center;min-height:29px;padding:2px 9px;border-radius:20px;background:var(--mint);color:var(--dark);font-weight:800}</style>
 <style>#app-install{color:var(--dark);background:var(--accent);border-color:#b8d573}#app-install-help ol{padding-inline-start:21px;margin:10px 0 5px}#app-install-help li{margin:5px 0}</style>
+<meta name="rafeeq-release" content="works-v1">
+<style>
+.rf-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rf-shortcut{min-width:0}
+@media(max-width:430px){.rf-shortcut{grid-template-columns:1fr;justify-items:start;gap:3px;padding:9px 10px}.rf-shortcut .rf-sign{grid-row:auto;width:30px;height:30px}.rf-shortcut small{font-size:.73rem}}
+.works-board{display:grid;gap:10px}
+.works-panel{padding:0;min-width:0;overflow:hidden}
+.works-panel summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:10px 14px;cursor:pointer;font-weight:900;color:var(--dark);list-style:none}
+.works-panel summary::-webkit-details-marker{display:none}
+.works-panel summary::after{content:"+";display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;background:var(--mint);font-size:1.25rem;line-height:1}
+.works-panel[open] summary::after{content:"−"}
+.works-panel summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.works-body{padding:10px 13px 14px;border-top:1px solid var(--line)}
+.works-body p{margin:0 0 8px}
+.works-form{display:grid;gap:6px;margin:12px 0 3px}
+.works-form label{font-weight:800}
+.works-inputs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.works-inputs input{min-width:0}
+.works-list{display:grid;gap:7px;margin-block-start:10px}
+.works-entry{padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#f4f8ef;border-radius:12px;min-width:0}
+.works-entry h3{margin:0;font-size:.98rem;overflow-wrap:anywhere}
+.works-controls{display:flex;align-items:center;justify-content:end;gap:5px;min-width:0}
+.works-value{min-width:2ch;text-align:center;font-size:1.24rem;font-weight:900;color:var(--dark);font-variant-numeric:tabular-nums}
+.works-controls .btn{min-width:44px;min-height:44px;padding:4px 8px;font-size:.86rem;touch-action:manipulation}
+.works-controls .works-plus{background:var(--accent);border-color:#b6cb78;color:var(--dark)}
+@media(max-width:410px){.works-entry{grid-template-columns:1fr}.works-controls{justify-content:space-between}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true"><defs>
@@ -130,8 +157,9 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 <section id="page-today" aria-labelledby="hello">
 <div class="hero"><div><p class="kicker">صفحة اليوم، خطوة للأمام</p><h1 id="hello" tabindex="-1">أهلًا يا قارئ!</h1><p class="sub">افتح كتابك، وشغّل المؤقّت، واقرأ على مهلك.</p></div>
 <div class="rf-main-action"><button class="btn" id="start"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>ابدأ القراءة</button><span class="rf-hero-chip">يبدأ المؤقّت بضغطة</span></div></div>
-<div class="rf-shortcuts" aria-label="القرآن الكريم">
+<div class="rf-shortcuts" aria-label="القرآن والأعمال اليومية">
 <button type="button" class="rf-shortcut" data-jump="quran"><span class="rf-sign"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><strong>القرآن الكريم</strong><small>وردك وآخر موضع قرأته</small></button>
+<button type="button" class="rf-shortcut" data-jump="works"><span class="rf-sign"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" stroke-dasharray="1 3.7" stroke-linecap="round"/><path d="M12 16v5m-2-1 2 2 2-2"/></svg></span><strong>الأدعية والأعمال</strong><small>سجّلها بضغطة</small></button>
 
 </div>
 <div class="today-grid">
@@ -170,6 +198,14 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 </div>
 </section>
 
+<section id="page-works" aria-labelledby="works-title" hidden>
+<div class="rf-wirdhead"><p class="kicker">سجلّك الشخصي</p><h1 id="works-title" tabindex="-1">الأدعية والأعمال</h1><p class="sub">تُحفظ العدادات على هذا الجهاز، وتعمل بدون إنترنت بعد تحميل التحديث.</p><button type="button" class="btn alt" data-jump="today">رجوع إلى اليوم</button></div>
+<div class="works-board">
+<details class="panel works-panel"><summary>عداد التسبيحات</summary><div class="works-body"><p class="small muted">سمِّ العداد، ثم اضغط +١ لكل تسبيحة.</p><form class="works-form" data-works-list="tasbih"><label for="works-tasbih">اسم التسبيح</label><div class="works-inputs"><input id="works-tasbih" name="name" type="text" maxlength="80" placeholder="مثل: سبحان الله" required><button class="btn" type="submit">أضف عدّادًا</button></div></form><div class="works-list" id="works-tasbih-list"></div></div></details>
+<details class="panel works-panel"><summary>صلاة الليل</summary><div class="works-body"><p class="small muted">بعد الصلاة اضغط «سجّل صلاة» ويزيد المجموع مرة واحدة.</p><div class="works-list" id="works-night-list"></div></div></details>
+<details class="panel works-panel"><summary>الأدعية</summary><div class="works-body"><p class="small muted">أضف الاسم بعد القراءة، ثم اضغط «قرأت» كل مرة تقرأه فيها.</p><form class="works-form" data-works-list="duas"><label for="works-duas">اسم الدعاء</label><div class="works-inputs"><input id="works-duas" name="name" type="text" maxlength="80" placeholder="مثل: دعاء كميل" required><button class="btn" type="submit">سجّل أول قراءة</button></div></form><div class="works-list" id="works-duas-list"></div></div></details>
+<details class="panel works-panel"><summary>الزيارات المشهورة</summary><div class="works-body"><p class="small muted">أضف اسم الزيارة بعد القراءة، ثم اضغط «قرأت» عند تكرارها.</p><form class="works-form" data-works-list="visits"><label for="works-visits">اسم الزيارة</label><div class="works-inputs"><input id="works-visits" name="name" type="text" maxlength="80" placeholder="مثل: زيارة عاشوراء" required><button class="btn" type="submit">سجّل أول قراءة</button></div></form><div class="works-list" id="works-visits-list"></div></div></details>
+</div></section>
 </main>
 <footer class="shell"><button type="button" id="app-install" class="btn" hidden>ثبّت رفيق القراءة</button><span id="offline-ready" hidden>✓ جاهز للاستخدام بدون إنترنت</span><span>مبادرة مجتمعية وعائلية · إعداد أ. علي العبود</span><button id="about" class="btn alt">عن المبادرة</button><span hidden>عدد الزيارات <img id="visit-badge" data-counter-src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Frafeeq-alqiraa%2F&amp;label=%20&amp;icon=eye&amp;color=%230d9488&amp;style=flat&amp;tz=Asia%2FRiyadh" alt="زيارات اليوم والإجمالي" height="18" referrerpolicy="no-referrer"></span></footer>
 <dialog id="app-install-help" aria-labelledby="app-install-title"><div class="dialog-body">
@@ -260,6 +296,22 @@ function validDate(s){
 }
 function pretty(s){return validDate(s) ? DATE.format(new Date(s+'T12:00:00')) : '';}
 function simpleName(s){return text(s,24);}
+const WORKS_GROUPS=['tasbih','duas','visits'];
+const WORKS_MAX=999999999;
+const workNameKey = s => s.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+function normalizeWorks(value){
+  const w=plain(value)?value:{};
+  const normalized={night:whole(w.night,0,0,WORKS_MAX)};
+  for(const k of WORKS_GROUPS){
+    const seen=new Set();
+    normalized[k]=(Array.isArray(w[k])?w[k]:[]).filter(plain).flatMap(x=>{
+      const name=text(x.name,80),key=workNameKey(name);
+      if(!key||seen.has(key))return [];
+      seen.add(key);return [{name,count:whole(x.count,0,0,WORKS_MAX)}];
+    });
+  }
+  return normalized;
+}
 function normalize(data){
   const src=plain(data)?data:{};
   const p=plain(src.profile)?src.profile:{};
@@ -279,7 +331,7 @@ function normalize(data){
     bookTitle:text(s.bookTitle,180),page:s.page==null?null:whole(s.page),kind:['quran','dua'].includes(s.kind)?s.kind:'book',marker:text(s.marker,100)
   })).filter(s=>s.date&&s.minutes);
   return {...src,profile:{...p,name:stored(p.name),dailyMinutes:whole(p.dailyMinutes,10,1,180),weeklySessions:whole(p.weeklySessions,3,1,30)},
-    books,sessions,reminder:{...r,enabled:r.enabled===true,time:/^\d{2}:\d{2}$/.test(r.time||'')?r.time:'20:00'}};
+    books,sessions,works:normalizeWorks(src.works),reminder:{...r,enabled:r.enabled===true,time:/^\d{2}:\d{2}$/.test(r.time||'')?r.time:'20:00'}};
 }
 let state, oldRaw=null, corrupted=false, storageError=false;
 try{
@@ -325,11 +377,11 @@ function btn(s, act, variant='alt'){
 function open(id){const el=$(id);if(!el.open)el.showModal();}
 function close(id){const el=$(id);if(el.open)el.close();}
 function switchView(next, focus=true){
-  if(!['today','library','progress','events','quran'].includes(next))next='today';
+  if(!['today','library','progress','events','quran','works'].includes(next))next='today';
   view=next;
   document.querySelectorAll('main > section').forEach(e=>e.hidden=e.id!=='page-'+view);
   document.querySelectorAll('[data-nav]').forEach(b=>{
-    if(b.dataset.nav===next||(next==='quran'&&b.dataset.nav==='today'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    if(b.dataset.nav===next||(['quran','works'].includes(next)&&b.dataset.nav==='today'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
   if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
   if(focus){
@@ -433,6 +485,59 @@ function render(){notice();renderToday();renderLibrary();renderProgress();
   const last=[...state.sessions].reverse().find(s=>s.kind==='quran'&&s.marker);
   $('quran-last').textContent=last?'آخر موضع سجّلته: '+last.marker:'ما سجّلت موضعًا بعد.';
 }
+function workRow(name,k,entry){
+  const row=make('article','works-entry');
+  const controls=make('div','works-controls');
+  const heading=make('h3','',name);
+  heading.dir='auto';
+  const value=make('span','works-value');
+  value.setAttribute('aria-live','polite');
+  value.setAttribute('aria-atomic','true');
+  const count=()=>k==='night'?state.works.night:entry.count;
+  const minus=btn('−١',()=>adjust(-1));
+  const plus=btn(k==='night'?'سجّل صلاة':k==='tasbih'?'+١':'قرأت',()=>adjust(1),'works-plus');
+  minus.setAttribute('aria-label','أنقص مرة من '+name);
+  plus.setAttribute('aria-label',plus.textContent+'، '+name);
+  function display(){
+    value.textContent=n(count());
+    minus.disabled=count()===0;
+    plus.disabled=count()>=WORKS_MAX;
+  }
+  function adjust(delta){
+    const next=count()+delta;
+    if(next<0||next>WORKS_MAX)return;
+    if(k==='night')state.works.night=next;else entry.count=next;
+    save();display();
+    if(storageError||corrupted)announce('تغيّر العدّاد');
+  }
+  controls.append(plus,value,minus);row.append(heading,controls);display();
+  return row;
+}
+function renderWorksGroup(k){
+  const list=$('works-'+k+'-list');
+  if(k==='night'){list.replaceChildren(workRow('المجموع',k));return;}
+  list.replaceChildren(...state.works[k].map(entry=>workRow(entry.name,k,entry)));
+}
+function renderWorks(){
+  for(const k of ['night',...WORKS_GROUPS])renderWorksGroup(k);
+}
+document.querySelectorAll('[data-works-list]').forEach(form=>{
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const k=form.dataset.worksList;
+    const input=form.elements.namedItem('name');
+    const name=text(input.value,80),key=workNameKey(name);
+    if(!key){input.focus();toast('اكتب اسمًا أولًا.');return;}
+    const i=state.works[k].findIndex(entry=>workNameKey(entry.name)===key);
+    if(i!==-1){
+      $('works-'+k+'-list').children[i]?.querySelector('.works-plus')?.focus();
+      toast('الاسم موجود. اضغط زر العدّ بجانبه.');return;
+    }
+    state.works[k].push({name,count:k==='tasbih'?0:1});
+    save();renderWorksGroup(k);form.reset();input.focus();
+    announce(k==='tasbih'?'أُضيف العدّاد':'سُجّلت أول قراءة');
+  });
+});
 function bookFields(){
   const past=field('book-form','status').value==='completed';
   $('book-page-field').hidden=past;$('book-date-field').hidden=!past;
@@ -611,10 +716,10 @@ for(const id of ['import','welcome-file'])$(id).addEventListener('change',async 
   try{
     const x=JSON.parse(await file.text());
     if(!plain(x)||!Array.isArray(x.books)||!plain(x.profile)||x.books.some(b=>!plain(b)||typeof b.title!=='string'))throw Error();
-    if((oldRaw||state.profile.name||state.books.length||state.sessions.length)&&!confirm('استرجاع النسخة يستبدل السجل الحالي. متأكد؟'))return;
+    if((oldRaw||state.profile.name||state.books.length||state.sessions.length||state.works.night||WORKS_GROUPS.some(k=>state.works[k].length))&&!confirm('استرجاع النسخة يستبدل السجل الحالي. متأكد؟'))return;
     const loaded=normalize(x);
     localStorage.setItem(KEY,JSON.stringify(loaded));
-    state=loaded;oldRaw=null;corrupted=false;storageError=false;render();
+    state=loaded;oldRaw=null;corrupted=false;storageError=false;render();renderWorks();
     close('settings-dialog');close('onboarding');
     if(!state.profile.name)open('onboarding');else{switchView('today');toast('استُرجع سجل القراءة');}
   }catch(err){toast('ما قدرنا نسترجع الملف. تأكّد أنه نسخة احتياطية صالحة من رفيق القراءة وأن الحفظ متاح.');}
@@ -641,7 +746,7 @@ window.addEventListener('hashchange',()=>{if(location.hash!=='#main')switchView(
 if(location.origin==='https://ali7nox-cmd.github.io' && /^\/rafeeq-alqiraa(?:\/|$)/.test(location.pathname)){
   const image=$('visit-badge'); image.src=image.dataset.counterSrc; image.parentElement.hidden=false;
 }
-render();
+render();renderWorks();
 switchView(location.hash.slice(1),false);
 if(!state.profile.name&&!corrupted)open('onboarding');
 setInterval(remind,15000);
@@ -680,7 +785,16 @@ if('serviceWorker' in navigator && /^\/rafeeq-alqiraa\/(?:index\.html)?$/.test(l
   }
   navigator.serviceWorker.addEventListener('controllerchange',checkOfflineCache);
   window.addEventListener('online',checkOfflineCache);
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(checkOfflineCache).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
+    let checked=Date.now();
+    function checkForUpdate(){
+      if(document.visibilityState!=='visible'||!navigator.onLine||Date.now()-checked<30000)return;
+      checked=Date.now();reg.update().catch(()=>{});
+    }
+    document.addEventListener('visibilitychange',checkForUpdate);
+    window.addEventListener('online',checkForUpdate);
+    return navigator.serviceWorker.ready;
+  }).then(checkOfflineCache).catch(()=>{});
 }
 
 </script>

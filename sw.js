@@ -1,14 +1,18 @@
 'use strict';
 const CACHE_PREFIX = 'rafeeq-alqiraa-offline-';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
+const CACHE_NAME = CACHE_PREFIX + 'v3';
 const ROOT = new URL('./', self.location.href);
 const KEY = new URL('index.html', ROOT).href;
+const RELEASE = 'content="works-v1"';
 const ASSETS = new Set(['manifest.webmanifest','app-icon-192.png','app-icon-512.png'].map(name=>new URL(name,ROOT).href));
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll([KEY,...ASSETS].map(url=>new Request(url,{cache:'reload'})));
+    const page=await fetch(KEY,{cache:'reload'});
+    if(!page.ok || !(await page.clone().text()).includes(RELEASE))throw new Error('Updated page not ready');
+    await cache.addAll([...ASSETS].map(url=>new Request(url,{cache:'reload'})));
+    await cache.put(KEY,page);
     await self.skipWaiting();
   })());
 });
@@ -48,7 +52,11 @@ self.addEventListener('fetch', event => {
       if (response.ok && new URL(response.url).origin === ROOT.origin && (response.headers.get('Content-Type') || '').includes('text/html')) {
         try {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put(KEY, response.clone());
+          if((await response.clone().text()).includes(RELEASE)){
+            await cache.put(KEY, response.clone());
+          }else{
+            return (await cache.match(KEY)) || response;
+          }
         } catch (_) {}
         return response;
       }
