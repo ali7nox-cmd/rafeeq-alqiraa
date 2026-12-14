@@ -1,9 +1,9 @@
 'use strict';
 const CACHE_PREFIX = 'rafeeq-alqiraa-offline-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const ROOT = new URL('./', self.location.href);
 const KEY = new URL('index.html', ROOT).href;
-const RELEASE = 'content="works-v1"';
+const RELEASE = 'content="progress-v1"';
 const ASSETS = new Set(['manifest.webmanifest','app-icon-192.png','app-icon-512.png'].map(name=>new URL(name,ROOT).href));
 
 self.addEventListener('install', event => {

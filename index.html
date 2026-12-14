@@ -104,7 +104,7 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 </style>
 <style>#offline-ready{display:inline-flex;align-items:center;min-height:29px;padding:2px 9px;border-radius:20px;background:var(--mint);color:var(--dark);font-weight:800}</style>
 <style>#app-install{color:var(--dark);background:var(--accent);border-color:#b8d573}#app-install-help ol{padding-inline-start:21px;margin:10px 0 5px}#app-install-help li{margin:5px 0}</style>
-<meta name="rafeeq-release" content="works-v1">
+<meta name="rafeeq-release" content="progress-v1">
 <style>
 .rf-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rf-shortcut{min-width:0}
@@ -130,6 +130,27 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 .works-controls .btn{min-width:44px;min-height:44px;padding:4px 8px;font-size:.86rem;touch-action:manipulation}
 .works-controls .works-plus{background:var(--accent);border-color:#b6cb78;color:var(--dark)}
 @media(max-width:410px){.works-entry{grid-template-columns:1fr}.works-controls{justify-content:space-between}}
+</style>
+<style>
+#page-progress .progress-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){#page-progress .progress-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"reading works" "week works";align-items:start}.journal-reading{grid-area:reading}.journal-works{grid-area:works}.journal-week{grid-area:week}}
+.journal-panel{min-width:0}
+.journal-panel h3{margin:0;font-size:1.12rem}
+.journal-panel .journal-note{margin:4px 0 12px;color:var(--muted)}
+.journal-reading{background:linear-gradient(150deg,#e9f3dd,#fff 75%);border-color:#cedec2}
+.journal-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.journal-metric{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding:9px 11px;background:#f1f6eb;border:1px solid #dce7d4;border-radius:13px;min-width:0}
+.journal-reading .journal-metric{background:#fff}
+.journal-metric dt{font-size:.83rem;color:var(--dark);font-weight:750}
+.journal-metric dd{margin:0;font-size:clamp(1.25rem,5.6vw,1.8rem);line-height:1.35;color:var(--green);font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.journal-details{margin-top:10px;padding:0 9px;background:#f7faf4;border:1px solid var(--line);border-radius:12px}
+.journal-details summary{padding:9px 0;min-height:44px;cursor:pointer;font-weight:800;color:var(--dark)}
+.journal-detail-list h4{margin:3px 0;font-size:.87rem;color:var(--dark)}
+.journal-detail-list ul{margin:0 0 9px;padding:0;list-style:none}
+.journal-detail-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.journal-detail-list li span{min-width:0;overflow-wrap:anywhere}
+.journal-detail-list li strong{white-space:nowrap;color:var(--green)}
+.journal-works .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -175,9 +196,11 @@ details{border-top:1px solid var(--line);padding-top:8px} summary{min-height:42p
 </section>
 <section id="page-progress" aria-labelledby="progress-title" hidden>
 <div class="head"><p class="kicker">تابع عادتك</p><h1 id="progress-title" tabindex="-1">تقدّمي</h1><p class="sub">قارن تقدّمك بنفسك، خطوة بخطوة.</p></div>
+<h2 class="section-title">سجلّك</h2>
 <div class="progress-grid">
-<article class="panel"><h2>تحدّي هذا الأسبوع</h2><p class="sub" id="week-text"></p><div class="bar" id="week-bar" role="progressbar" aria-label="هدف جلسات هذا الأسبوع"><span></span></div><p class="small muted">يبدأ الأسبوع الأحد. الكتب السابقة لا تُحسب جلسات.</p></article>
-<article class="panel"><h2>سجلّك</h2><div class="row"><p class="stat"><strong id="stat-finish">٠</strong><span>كتب قرأتها</span></p><p class="stat"><strong id="stat-time">٠</strong><span>دقائق مسجّلة</span></p></div><p class="small muted" id="year-goal" hidden></p></article>
+<article class="panel journal-panel journal-reading" aria-labelledby="journal-reading-title"><h3 id="journal-reading-title">رحلة القراءة</h3><p class="small journal-note">كل جلسة تضيف خطوة إلى رحلتك.</p><dl class="journal-metrics"><div class="journal-metric"><dt>كتب قرأتها</dt><dd id="stat-finish">٠</dd></div><div class="journal-metric"><dt>دقائق مسجّلة</dt><dd id="stat-time">٠</dd></div></dl><p class="small muted" id="year-goal" hidden></p></article>
+<article class="panel journal-panel journal-works" aria-labelledby="journal-works-title"><h3 id="journal-works-title">الأدعية والأعمال</h3><p class="small journal-note" id="journal-works-note">مجموع ما سجّلته على هذا الجهاز.</p><dl class="journal-metrics"><div class="journal-metric"><dt>تسبيحات</dt><dd id="journal-tasbih">٠</dd></div><div class="journal-metric"><dt>مرات صلاة الليل</dt><dd id="journal-night">٠</dd></div><div class="journal-metric"><dt>قراءات الأدعية</dt><dd id="journal-duas">٠</dd></div><div class="journal-metric"><dt>قراءات الزيارات</dt><dd id="journal-visits">٠</dd></div></dl><details class="journal-details" id="journal-details" hidden><summary>عرض العدّادات بالأسماء</summary><div class="journal-detail-list" id="journal-detail-list"></div></details><button type="button" class="btn alt" data-jump="works">افتح الأدعية والأعمال</button></article>
+<article class="panel journal-week"><h2>تحدّي هذا الأسبوع</h2><p class="sub" id="week-text"></p><div class="bar" id="week-bar" role="progressbar" aria-label="هدف جلسات هذا الأسبوع"><span></span></div><p class="small muted">يبدأ الأسبوع الأحد. الكتب السابقة لا تُحسب جلسات.</p></article>
 </div>
 <h2 class="section-title">آخر جلساتي</h2><div class="session-list" id="sessions"></div>
 </section>
@@ -461,7 +484,33 @@ function renderLibrary(){
     card.append(actions);wrap.append(card);
   }
 }
+function renderWorkProgress(){
+  const w=state.works;
+  const groups=[['tasbih','التسبيحات'],['duas','الأدعية'],['visits','الزيارات']];
+  const total=k=>w[k].reduce((sum,entry)=>sum+entry.count,0);
+  $('journal-night').textContent=n(w.night);
+  for(const [k] of groups)$('journal-'+k).textContent=n(total(k));
+  const hasCount=w.night>0||groups.some(([k])=>total(k)>0);
+  $('journal-works-note').textContent=hasCount?'هذا مجموع ما سجّلته. يتحدّث مع كل تسجيل.':'أول تسجيل لك بيظهر هنا. ابدأ بالعمل اللي تحب.';
+  const details=$('journal-details');
+  details.hidden=!groups.some(([k])=>w[k].length);
+  if(details.hidden)details.open=false;
+  const list=$('journal-detail-list');
+  list.replaceChildren();
+  for(const [k,label] of groups){
+    if(!w[k].length)continue;
+    const ul=make('ul');
+    for(const entry of w[k]){
+      const row=make('li');
+      const name=make('span','',entry.name);name.dir='auto';
+      row.append(name,make('strong','',n(entry.count)));
+      ul.append(row);
+    }
+    list.append(make('h4','',label),ul);
+  }
+}
 function renderProgress(){
+  renderWorkProgress();
   const weekly=state.sessions.filter(s=>s.date>=weekStart()&&s.date<=dateKey()).length;
   const goal=state.profile.weeklySessions;
   $('week-text').textContent=n(weekly)+' من '+n(goal)+' جلسات'+(weekly>=goal?' · حققت الهدف!':'');
